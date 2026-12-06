@@ -1,6 +1,6 @@
 import Arabic from "./Arabic";
 import AudioBtn from "./AudioBtn";
-import { wordAudio, WORDS_PER_LESSON } from "../data";
+import { wordAudio, WORDS_PER_LESSON, AFFIX } from "../data";
 import { meaning, t } from "../i18n";
 import { useStore } from "../store";
 export default function WordSheet({ w, k, i, lemma, onClose }) {
@@ -12,6 +12,7 @@ export default function WordSheet({ w, k, i, lemma, onClose }) {
         <div className="sheet-top"><Arabic size={2.2}>{w[0]}</Arabic><AudioBtn url={wordAudio(k, i + 1)} big /></div>
         {st.settings.translit && <p className="tl-big">{w[1]}</p>}
         <p className="wbw">{w[2]}</p>
+        {w[4] && <div className="chips">{w[4].split(",").map((id, n) => AFFIX[id] && <span key={n} className={"chip " + AFFIX[id].kind}><Arabic size={1.25}>{AFFIX[id].ar}</Arabic> {meaning(AFFIX[id])}</span>)}</div>}
         {lemma ? (
           <div className="lemma-box">
             <div><Arabic size={1.4}>{lemma.ar}</Arabic> — <b>{meaning(lemma)}</b></div>

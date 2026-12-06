@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { loadExamples, loadLemmas, loadSurahs } from "./data";
+import { loadAffixes, loadExamples, loadLemmas, loadSurahs } from "./data";
+import Keys from "./screens/Keys";
 import { useStore } from "./store";
 import { t } from "./i18n";
 import Home from "./screens/Home";
@@ -15,19 +16,21 @@ const I = {
 };
 const route = () => location.hash.replace(/^#\/?/, "");
 export default function App() {
-  useStore();
+  const st = useStore();
+  useEffect(() => { const th = st.settings.theme || "auto"; if (th === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", th); }, [st.settings.theme]);
   const [r, setR] = useState(route()); const [data, setData] = useState(null); const [err, setErr] = useState(null);
   useEffect(() => { const f = () => { setR(route()); window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
-  useEffect(() => { Promise.all([loadLemmas(), loadExamples(), loadSurahs()]).then(([L, ex, s]) =>
-    setData({ ...L, examples: ex, surahs: s, byId: Object.fromEntries(L.lemmas.map((l) => [l.id, l])), lemmas: L.lemmas })).catch(setErr); }, []);
+  useEffect(() => { Promise.all([loadLemmas(), loadExamples(), loadSurahs(), loadAffixes()]).then(([L, ex, s, af]) =>
+    setData({ ...L, examples: ex, surahs: s, affixes: af, byId: Object.fromEntries(L.lemmas.map((l) => [l.id, l])), lemmas: L.lemmas })).catch(setErr); }, []);
   const go = (p) => { location.hash = "/" + p; };
   if (err) return <div className="page center"><p>Не удалось загрузить данные. Проверьте интернет и обновите страницу.</p></div>;
   if (!data) return <div className="page center"><div className="spinner" /></div>;
   const [a, b] = r.split("/");
-  const full = a === "lesson" || a === "review";
+  const full = a === "lesson" || a === "review" || a === "keys";
   let screen;
   if (a === "lesson") screen = b < Math.ceil(data.lemmas.length / 5) ? <Lesson key={b} data={data} idx={+b} go={go} /> : <Home data={data} go={go} />;
   else if (a === "review") screen = <Review data={data} go={go} />;
+  else if (a === "keys") screen = <Keys key={b} data={data} idx={Math.min(+b || 0, data.affixes.lessons.length - 1)} go={go} />;
   else if (a === "read") screen = b ? <Surah data={data} s={+b} go={go} /> : <SurahList data={data} go={go} />;
   else if (a === "settings") screen = <Settings />;
   else screen = <Home data={data} go={go} />;

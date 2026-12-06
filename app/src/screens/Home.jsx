@@ -2,7 +2,7 @@ import Ring from "../components/Ring";
 import Arabic from "../components/Arabic";
 import { Rosette, Star8, toAr, Divider } from "../components/Ornaments";
 import { lessonCount, lessonWords } from "../data";
-import { coverage, dueIds, streak, useStore } from "../store";
+import { coverage, dueIds, setSetting, streak, useStore } from "../store";
 import { meaning, t } from "../i18n";
 export default function Home({ data, go }) {
   const st = useStore(); const { lemmas, counts, totalWords } = data;
@@ -11,6 +11,8 @@ export default function Home({ data, go }) {
   const due = dueIds().length;
   return (
     <div className="page home">
+      <div className="top-tools"><button className="x moon" aria-label={t("night")} title={t("night")} onClick={() => { const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches); setSetting("theme", dark ? "light" : "dark"); }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" /></svg></button></div>
       <section className="hero">
         <div className="medallion"><Rosette /><Ring value={cov} size={176}><b>{(cov * 100).toFixed(1)}%</b><span>{t("ofQuran")}</span></Ring></div>
         <p className="hero-sub">{t("know")} <b>{(cov * 100).toFixed(1)}%</b> {t("ofQuran")}</p>
@@ -24,6 +26,11 @@ export default function Home({ data, go }) {
           {due > 0 && <button className="btn alt" onClick={() => go("review")}>{t("review")} · {due}</button>}
         </div>
       </section>
+      <Divider /><h2 className="sec">{t("keys")}</h2>
+      <p className="hint">{t("keysHint")}</p>
+      <div className="keys-row">{data.affixes.lessons.map((ids, i) => { const done = (st.keysDone || {})[i];
+        return <button key={i} className={"key-node" + (done ? " done" : "")} onClick={() => go(`keys/${i}`)}><Star8 size={44} className="num">{done ? "✓" : toAr(i + 1)}</Star8>
+          <Arabic size={1.15}>{ids.map((id) => data.affixes.items.find((x) => x.id === id).ar).join(" ")}</Arabic></button>; })}</div>
       <Divider /><h2 className="sec">{t("path")}</h2>
       <div className="path">
         {[...Array(n).keys()].map((i) => {

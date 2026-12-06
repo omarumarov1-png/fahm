@@ -9,6 +9,9 @@ export default function Settings() {
     <div className="page settings">
       <h1 className="title">{t("settings")}</h1>
       <div className="set"><span>{t("language")}</span><div className="seg">{[["ru", "Русский"], ["en", "English"]].map(([v, l]) => <button key={v} aria-pressed={s.lang === v} onClick={() => setSetting("lang", v)}>{l}</button>)}</div></div>
+      <div className="set"><span>{t("theme")}</span><div className="seg">{[["auto", t("themeAuto")], ["light", t("themeLight")], ["dark", t("themeDark")]].map(([v, l]) => <button key={v} aria-pressed={(s.theme || "auto") === v} onClick={() => setSetting("theme", v)}>{l}</button>)}</div></div>
+      <div className="set"><span>{t("silent")}<small className="muted block">{t("silentHint")}</small></span><div className="seg">{[[false, t("off")], [true, t("on")]].map(([v, l]) => <button key={l} aria-pressed={!!s.silent === v} onClick={() => setSetting("silent", v)}>{l}</button>)}</div></div>
+      <div className="set"><span>{t("listenEx")}</span><div className="seg">{[[true, t("on")], [false, t("off")]].map(([v, l]) => <button key={l} aria-pressed={s.listenEx !== false === v} onClick={() => setSetting("listenEx", v)}>{l}</button>)}</div></div>
       <div className="set"><span>{t("translit")}</span><div className="seg">{[[true, "On"], [false, "Off"]].map(([v, l]) => <button key={l} aria-pressed={s.translit === v} onClick={() => setSetting("translit", v)}>{l}</button>)}</div></div>
       <div className="set col"><span>{t("reciter")}</span><div className="seg">{Object.entries(RECITERS).map(([v, l]) => <button key={v} aria-pressed={s.reciter === v} onClick={() => { setSetting("reciter", v); setSetting("reciterSet", true); }}>{l}</button>)}</div><p className="muted small">{t("reciterNote")}</p></div>
       <div className="set col"><span>{t("textSize")}</span><input type="range" min="0.8" max="1.6" step="0.1" value={s.size} onChange={(e) => setSetting("size", +e.target.value)} />

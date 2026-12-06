@@ -6,7 +6,8 @@ const get = (p) => (cache[p] ||= fetch(BASE + p).then((r) => { if (!r.ok) throw 
 export const loadLemmas = () => get("data/lemmas.json");      // {lemmas:[{id,ar,root,pos,count,ru,en,forms,ex}], counts:[...], totalWords}
 export const loadExamples = () => get("data/examples.json");  // {"s:a": {w:[[ar,translit,en,lemmaRank]], ru, en}}
 export const loadSurahs = () => get("data/surahs.json");
-export const loadSurah = (s) => get(`data/quran/${String(s).padStart(3, "0")}.json`);
+export const DATA_VERSION = 4;   // bump when data/quran/*.json changes (busts the runtime cache)
+export const loadSurah = (s) => get(`data/quran/${String(s).padStart(3, "0")}.json?v=${DATA_VERSION}`);
 
 export const WORDS_PER_LESSON = 5;
 export const lessonCount = (lemmas) => Math.ceil(lemmas.length / WORDS_PER_LESSON);
@@ -21,3 +22,6 @@ export const ayahAudio = (key) => { const [s, a] = key.split(":"); const r = get
 // where (which word) a lemma appears inside an example ayah
 export const lemmaIndexIn = (ayah, id) => ayah.w.findIndex((w) => w[3] === id);
 export const loadSurahStats = () => get("data/surah_stats.json");   // [{t: total words, c: {lemmaRank: count}}] per surah (top-300 lemmas only)
+// affix ("keys") track: prefixes/suffixes with examples; AFFIX map is used by the word sheet everywhere
+export const AFFIX = {};
+export const loadAffixes = () => get("data/affixes.json").then((d) => { d.items.forEach((it) => { AFFIX[it.id] = it; }); return d; });

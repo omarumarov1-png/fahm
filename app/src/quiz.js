@@ -1,5 +1,6 @@
 // Builds a mixed exercise set for given lemma ids. Every item is grounded in real Quran data.
 import { lemmaIndexIn, wordAudio } from "./data";
+import { getState } from "./store";
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
 
@@ -26,6 +27,7 @@ export function buildQuiz(ids, lemmas, examples, { pool, newOnes = false } = {})
     const kinds = newOnes ? ["meaning", "arabic", ex ? "context" : "meaning", ex ? "listen" : "arabic"] : [["meaning", "arabic", "context", "listen"][(n + Date.now()) % 4]];
     kinds.forEach((kind) => {
       if ((kind === "context" || kind === "listen") && !ex) kind = "meaning";
+      if (kind === "listen" && (getState().settings.silent || !getState().settings.listenEx)) kind = "arabic";   // listening exercises off / silent mode
       qs.push({ kind, id: l.id, lemma: l, ex, options: kind === "arabic" || kind === "listen" ? opts((o) => ({ ar: o.ar })) : opts((o) => ({ ru: o.ru, en: o.en })),
         audio: ex ? wordAudio(ex.key, ex.i + 1) : null });
     });

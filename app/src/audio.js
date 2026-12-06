@@ -1,10 +1,16 @@
 // One shared <audio>: every play starts from a tap (no autoplay), so iOS Safari never blocks it.
 let el = null, current = null, onEnd = null;
-export function play(url, done) {
-  if (!el) { el = new Audio(); el.preload = "auto"; el.addEventListener("ended", () => { current = null; onEnd && onEnd(); }); }
+import { getState } from "./store";
+export function play(url, done, { auto = false } = {}) {
+  if (auto && getState().settings.silent) { done && done(); return false; }   // silent mode: nothing plays by itself
+  if (!el) { el = new Audio(); el.preload = "auto"; window.__fahmAudio = el; el.addEventListener("ended", () => { current = null; onEnd && onEnd(); }); }
   if (current === url && !el.paused) { el.pause(); current = null; onEnd && onEnd(); return false; }
   onEnd = done || null; current = url; el.src = url;
-  el.play().catch(() => { current = null; done && done(); });
+  el.play().catch(() => {
+    // Ghamdi file missing / blocked → try Alafasy once for verse audio
+    if (url.includes("/Ghamadi_40kbps/")) { const alt = url.replace("/Ghamadi_40kbps/", "/Alafasy_128kbps/"); current = alt; el.src = alt; el.play().catch(() => { current = null; done && done(); }); return; }
+    current = null; done && done();
+  });
   return true;
 }
 export const stop = () => { if (el) el.pause(); current = null; };

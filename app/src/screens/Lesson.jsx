@@ -6,6 +6,7 @@ import Quiz from "../components/Quiz";
 import { lessonWords, wordAudio } from "../data";
 import { buildQuiz, examplesFor } from "../quiz";
 import { Divider, Rosette } from "../components/Ornaments";
+import { SilentBtn } from "../components/Quiz";
 import { coverage, finishLesson, learn, useStore } from "../store";
 import { meaning, t } from "../i18n";
 export default function Lesson({ data, idx, go }) {
@@ -37,7 +38,7 @@ export default function Lesson({ data, idx, go }) {
   const sName = (k) => { const s = data.surahs[+k.split(":")[0] - 1]; return st.settings.lang === "en" ? s.name : `${s.name} · ${s.ru}`; };
   return (
     <div className="page card-page">
-      <div className="quiz-top"><button className="x" onClick={() => go("")}>✕</button><div className="bar"><i style={{ width: `${(step / (words.length + 1)) * 100}%` }} /></div></div>
+      <div className="quiz-top"><button className="x" onClick={() => go("")}>✕</button><div className="bar"><i style={{ width: `${(step / (words.length + 1)) * 100}%` }} /></div><SilentBtn /></div>
       <div className="word-card illum" key={step}>
         <p className="ask">{t("newWord")} · {step + 1}/{words.length}</p>
         <div className="big-word"><Arabic size={3}>{w.ar}</Arabic></div>

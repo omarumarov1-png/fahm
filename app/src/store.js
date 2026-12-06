@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 const KEY = "fahm-v1";
 const DAY = 86400000;
-const blank = () => ({ known: {}, lessonsDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Ghamadi_40kbps" } });
+const blank = () => ({ known: {}, lessonsDone: {}, keysDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Ghamadi_40kbps", theme: "auto", silent: false, listenEx: true } });
 let state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return blank(); } })();
 state.settings = { ...blank().settings, ...(state.settings || {}) };
 if (!state.settings.reciterSet) state.settings = { ...state.settings, reciter: "Ghamadi_40kbps" };
@@ -21,6 +21,7 @@ export function streak(days = state.days) {
 }
 // card: {ease, interval (days), due (ms), reps, lapses}
 export function grade(id, correct) {
+  if (typeof id !== "number") return;      // affix items ("a:wa") are practised in lessons, not in the word SRS
   const c = state.known[id] || { ease: 2.5, interval: 0, due: 0, reps: 0, lapses: 0 };
   let { ease, interval, reps, lapses } = c;
   if (correct) { reps += 1; interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.round(interval * ease); ease = Math.min(3, ease + 0.05); }
@@ -34,6 +35,7 @@ export function learn(ids) {
   state = { ...state, known: k }; save();
 }
 export function finishLesson(i, xp) { state = { ...state, lessonsDone: { ...state.lessonsDone, [i]: true }, xp: state.xp + xp }; markDay(); save(); }
+export function finishKeys(i) { state = { ...state, keysDone: { ...(state.keysDone || {}), [i]: true }, xp: state.xp + 15 }; markDay(); save(); }
 export function addXp(xp) { state = { ...state, xp: state.xp + xp }; markDay(); save(); }
 export const dueIds = () => Object.entries(state.known).filter(([, c]) => c.due <= Date.now()).map(([id]) => +id);
 export function setSetting(k, v) { state = { ...state, settings: { ...state.settings, [k]: v } }; save(); }

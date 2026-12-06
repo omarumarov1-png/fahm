@@ -3,8 +3,9 @@ import Arabic from "./Arabic";
 import AudioBtn from "./AudioBtn";
 import Ayah from "./Ayah";
 import { meaning, t } from "../i18n";
-import { grade } from "../store";
+import { grade, setSetting, useStore } from "../store";
 import { play } from "../audio";
+import SegWord from "./SegWord";
 const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not supported */ } };
 
 // Runs a list of questions; calls onDone({right, total}) at the end.
@@ -20,13 +21,14 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
     const ok = q.options[k].id === q.id; setPicked(k);
     grade(q.id, ok); buzz(ok ? 15 : [30, 40, 30]);
     setScore((s) => ({ right: s.right + (ok ? 1 : 0), total: s.total + 1 }));
-    if (q.audio && (q.kind === "meaning" || q.kind === "arabic")) play(q.audio);   // hear the word right after answering (this is a tap)
+    if (q.audio && (q.kind === "meaning" || q.kind === "arabic")) play(q.audio, null, { auto: true });   // hear the word after answering (off in silent mode)
   };
   return (
     <div className="quiz">
       <div className="quiz-top">
         <button className="x" onClick={onExit} aria-label="close">✕</button>
         <div className="bar"><i style={{ width: `${progress * 100}%` }} /></div>
+        <SilentBtn />
       </div>
       <div className="q" key={i}>
         {q.kind === "match" ? <Match pairs={q.pairs} onFinish={(ok) => { setScore((s) => ({ right: s.right + ok, total: s.total + q.pairs.length })); next(); }} />
@@ -42,14 +44,23 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
   );
 }
 
+export function SilentBtn() {
+  const s = useStore().settings;
+  return <button className="x snd" aria-label={s.silent ? "sound off" : "sound on"} title={s.silent ? t("silentOn") : t("silentOff")} onClick={() => setSetting("silent", !s.silent)}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />{s.silent
+      ? <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      : <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />}</svg></button>;
+}
 function Question({ q, picked, answer, lemmasById }) {
   const l = q.lemma;
-  const head = {
-    meaning: <><p className="ask">{t("choose")}</p><div className="big-word"><Arabic size={2.6}>{l.ar}</Arabic></div></>,
-    arabic: <><p className="ask">{t("chooseAr")}</p><div className="big-word plain">{meaning(l)}</div></>,
-    listen: <><p className="ask">{t("listen")}</p><div className="big-word"><AudioBtn url={q.audio} big label="▶" /></div></>,
-    context: <><p className="ask">{t("inContext")}</p><Ayah k={q.ex.key} ayah={q.ex.ayah} highlight={q.ex.i} lemmasById={lemmasById} showTr={false} size={1.45} /></>,
-  }[q.kind];
+  const heads = {
+    meaning: () => <><p className="ask">{t("choose")}</p><div className="big-word"><Arabic size={2.6}>{l.ar}</Arabic></div></>,
+    arabic: () => <><p className="ask">{t("chooseAr")}</p><div className="big-word plain">{meaning(l)}</div></>,
+    listen: () => <><p className="ask">{t("listen")}</p><div className="big-word"><AudioBtn url={q.audio} big label="▶" /></div></>,
+    affix: () => q.ex && <><p className="ask">{t("whatPart")}</p><div className="big-word"><SegWord segs={q.ex.segs} hi={q.ex.hi} size={2.6} /><small className="muted">{q.ex.k}</small></div></>,
+    context: () => <><p className="ask">{t("inContext")}</p><Ayah k={q.ex.key} ayah={q.ex.ayah} highlight={q.ex.i} lemmasById={lemmasById} showTr={false} size={1.45} /></>,
+  };
+  const head = heads[q.kind] ? heads[q.kind]() : null;
   const ar = q.kind === "arabic" || q.kind === "listen";
   return (
     <>
