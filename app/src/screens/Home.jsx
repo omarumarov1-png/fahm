@@ -28,12 +28,12 @@ export default function Home({ data, go }) {
       <div className="path">
         {[...Array(n).keys()].map((i) => {
           const ws = lessonWords(lemmas, i); const done = st.lessonsDone[i]; const open = i <= next;
-          return (
+          const part = i % 10 === 0 ? <div key={"p" + i} className="part"><Star8 size={30} className="part-star">{toAr(i / 10 + 1)}</Star8><span>{t("part")} {i / 10 + 1} · {t("wordsRange")} {i * 5 + 1}–{Math.min(lemmas.length, i * 5 + 50)}</span></div> : null;
+          return [part,
             <button key={i} className={"node" + (done ? " done" : "") + (i === next ? " cur" : "") + (open ? "" : " locked")} onClick={() => open && go(`lesson/${i}`)} title={open ? "" : t("locked")}>
               <Star8 size={52} className="num">{done ? "✓" : toAr(i + 1)}</Star8>
               <span className="node-words"><Arabic size={1.15}>{ws.map((w) => w.ar).join("  ·  ")}</Arabic><small>{ws.map((w) => meaning(w)).join(", ")}</small></span>
-            </button>
-          );
+            </button>];
         })}
       </div>
     </div>

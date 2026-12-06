@@ -153,3 +153,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .set.col { display: grid; } .seg { display: flex; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; } .seg button { border: 0; background: none; padding: 7px 12px; border-radius: 10px; }
 .seg button[aria-pressed="true"] { background: var(--acc); color: var(--acc-ink); font-weight: 600; } input[type=range] { width: 100%; accent-color: var(--acc); }
 .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--gold-soft); border-top-color: var(--gold); animation: spinslow .9s linear infinite; }
+.part { position: relative; display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; padding: 6px 12px 6px 14px; color: var(--gold); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.part .star8-in { font-family: "Amiri Quran", serif; font-size: 14px; } .part::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }

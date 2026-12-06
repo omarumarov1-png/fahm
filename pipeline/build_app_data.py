@@ -1,7 +1,7 @@
 import json, os, re, collections
 exec(open('analyze.py').read().split("tot=sum")[0])     # seg, stem(), freq
 qc=json.load(open('words_qc.json')); verses=json.load(open('verses.json'))
-L=json.load(open('lemmas_top300.json'))
+L=json.load(open('lemmas_top600.json'))
 OUT='../app/public/data'; os.makedirs(OUT+'/quran',exist_ok=True)
 rank={lem:i for i,(lem,c) in enumerate(freq.most_common(),1)}       # global rank for every lemma
 top={x['lemma']:x for x in L}

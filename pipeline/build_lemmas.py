@@ -1,5 +1,6 @@
 import json, collections, glob
 exec(open('analyze.py').read().split("tot=sum")[0])          # reuse seg/stem/freq/info
+N=600
 qc={}; verses={}
 for f in sorted(glob.glob('raw/qc/*.json')):
     for v in json.load(open(f)):
@@ -16,7 +17,7 @@ for (s,a,w),segs in seg.items():
 import re
 def clean_en(t): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',t or '')).strip()
 out=[]
-for rank,(lem,c) in enumerate(freq.most_common(300),1):
+for rank,(lem,c) in enumerate(freq.most_common(N),1):
     locs=occ[lem]; glosses=collections.Counter(clean_en(qc[l]['en']) for l in locs if l in qc)
     forms=collections.Counter(qc[l]['t'] for l in locs if l in qc)
     # example ayahs: shortest verses (6-14 words) containing it, spread across the Quran, prefer juz 30 + Fatiha
@@ -28,7 +29,7 @@ for rank,(lem,c) in enumerate(freq.most_common(300),1):
         if len(ex)>=4: break
     root,pos,_=info[lem]
     out.append({'rank':rank,'lemma':lem,'root':root,'pos':pos,'count':c,'en_glosses':glosses.most_common(4),'forms':forms.most_common(4),'examples':ex})
-json.dump(out,open('lemmas_top300.json','w'),ensure_ascii=False,indent=1)
+json.dump(out,open('lemmas_top600.json','w'),ensure_ascii=False,indent=1)
 json.dump(verses,open('verses.json','w'),ensure_ascii=False)
 json.dump(qc,open('words_qc.json','w'),ensure_ascii=False)
 for x in out[:12]: print(x['rank'],x['lemma'],x['pos'],x['count'],x['en_glosses'][:2],x['examples'][:2])
