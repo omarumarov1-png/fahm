@@ -2,6 +2,7 @@ import { useState } from "react";
 import { resetAll, setSetting, useStore } from "../store";
 import { t } from "../i18n";
 import Arabic from "../components/Arabic";
+import { RECITERS } from "../data";
 export default function Settings() {
   const s = useStore().settings; const [sure, setSure] = useState(false);
   return (
@@ -9,6 +10,7 @@ export default function Settings() {
       <h1 className="title">{t("settings")}</h1>
       <div className="set"><span>{t("language")}</span><div className="seg">{[["ru", "Русский"], ["en", "English"]].map(([v, l]) => <button key={v} aria-pressed={s.lang === v} onClick={() => setSetting("lang", v)}>{l}</button>)}</div></div>
       <div className="set"><span>{t("translit")}</span><div className="seg">{[[true, "On"], [false, "Off"]].map(([v, l]) => <button key={l} aria-pressed={s.translit === v} onClick={() => setSetting("translit", v)}>{l}</button>)}</div></div>
+      <div className="set col"><span>{t("reciter")}</span><div className="seg">{Object.entries(RECITERS).map(([v, l]) => <button key={v} aria-pressed={s.reciter === v} onClick={() => { setSetting("reciter", v); setSetting("reciterSet", true); }}>{l}</button>)}</div><p className="muted small">{t("reciterNote")}</p></div>
       <div className="set col"><span>{t("textSize")}</span><input type="range" min="0.8" max="1.6" step="0.1" value={s.size} onChange={(e) => setSetting("size", +e.target.value)} />
         <Arabic size={1.6}>ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</Arabic></div>
       <div className="set col"><span>{t("about")}</span><p className="muted small">{t("sources")}</p></div>

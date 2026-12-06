@@ -2,9 +2,10 @@
 import { useSyncExternalStore } from "react";
 const KEY = "fahm-v1";
 const DAY = 86400000;
-const blank = () => ({ known: {}, lessonsDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Alafasy_128kbps" } });
+const blank = () => ({ known: {}, lessonsDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Ghamadi_40kbps" } });
 let state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return blank(); } })();
 state.settings = { ...blank().settings, ...(state.settings || {}) };
+if (!state.settings.reciterSet) state.settings = { ...state.settings, reciter: "Ghamadi_40kbps" };
 const subs = new Set();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } subs.forEach((f) => f()); };
 export const useStore = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state);

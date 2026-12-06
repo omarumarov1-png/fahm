@@ -14,7 +14,9 @@ export const lessonWords = (lemmas, i) => lemmas.slice(i * WORDS_PER_LESSON, (i 
 
 const p3 = (n) => String(n).padStart(3, "0");
 export const wordAudio = (key, wordIndex) => { const [s, a] = key.split(":"); return `https://audio.qurancdn.com/wbw/${p3(s)}_${p3(a)}_${p3(wordIndex)}.mp3`; };
-export const ayahAudio = (key) => { const [s, a] = key.split(":"); return `https://everyayah.com/data/Alafasy_128kbps/${p3(s)}${p3(a)}.mp3`; };
+import { getState } from "./store";
+export const RECITERS = { Ghamadi_40kbps: "Саад аль-Гамиди", Alafasy_128kbps: "Мишари аль-Афаси" };
+export const ayahAudio = (key) => { const [s, a] = key.split(":"); const r = getState().settings.reciter in RECITERS ? getState().settings.reciter : "Ghamadi_40kbps"; return `https://everyayah.com/data/${r}/${p3(s)}${p3(a)}.mp3`; };
 
 // where (which word) a lemma appears inside an example ayah
 export const lemmaIndexIn = (ayah, id) => ayah.w.findIndex((w) => w[3] === id);

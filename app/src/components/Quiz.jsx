@@ -48,7 +48,7 @@ function Question({ q, picked, answer, lemmasById }) {
     meaning: <><p className="ask">{t("choose")}</p><div className="big-word"><Arabic size={2.6}>{l.ar}</Arabic></div></>,
     arabic: <><p className="ask">{t("chooseAr")}</p><div className="big-word plain">{meaning(l)}</div></>,
     listen: <><p className="ask">{t("listen")}</p><div className="big-word"><AudioBtn url={q.audio} big label="▶" /></div></>,
-    context: <><p className="ask">{t("inContext")}</p><Ayah k={q.ex.key} ayah={q.ex.ayah} highlight={q.ex.i} lemmasById={lemmasById} showTr={false} size={1.35} /></>,
+    context: <><p className="ask">{t("inContext")}</p><Ayah k={q.ex.key} ayah={q.ex.ayah} highlight={q.ex.i} lemmasById={lemmasById} showTr={false} size={1.45} /></>,
   }[q.kind];
   const ar = q.kind === "arabic" || q.kind === "listen";
   return (
