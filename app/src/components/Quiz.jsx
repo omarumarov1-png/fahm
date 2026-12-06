@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Arabic from "./Arabic";
 import AudioBtn from "./AudioBtn";
 import Ayah from "./Ayah";
@@ -15,12 +15,16 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
   const [score, setScore] = useState({ right: 0, total: 0 });
   const q = questions[i];
   const progress = (i + (picked !== null ? 1 : 0)) / questions.length;
-  const next = () => { setPicked(null); if (i + 1 >= questions.length) onDone(score); else setI(i + 1); };
+  const timer = useRef(null); const latest = useRef(null);
+  const next = () => { clearTimeout(timer.current); timer.current = null; setPicked(null); if (i + 1 >= questions.length) onDone(latest.current || score); else setI(i + 1); };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const nextRef = useRef(next); nextRef.current = next;
   const answer = (k) => {
     if (picked !== null) return;
     const ok = q.options[k].id === q.id; setPicked(k);
     grade(q.id, ok); buzz(ok ? 15 : [30, 40, 30]);
-    setScore((s) => ({ right: s.right + (ok ? 1 : 0), total: s.total + 1 }));
+    setScore((s) => { const n = { right: s.right + (ok ? 1 : 0), total: s.total + 1 }; latest.current = n; return n; });
+    timer.current = setTimeout(() => nextRef.current(), ok ? 650 : 1500);      // move on by itself; a tap skips the wait
     if (q.audio && (q.kind === "meaning" || q.kind === "arabic")) play(q.audio, null, { auto: true });   // hear the word after answering (off in silent mode)
   };
   return (
@@ -31,14 +35,14 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
         <SilentBtn />
       </div>
       <div className="q" key={i}>
-        {q.kind === "match" ? <Match pairs={q.pairs} onFinish={(ok) => { setScore((s) => ({ right: s.right + ok, total: s.total + q.pairs.length })); next(); }} />
+        {q.kind === "match" ? <Match pairs={q.pairs} onFinish={(ok) => { setScore((s) => { const n = { right: s.right + ok, total: s.total + q.pairs.length }; latest.current = n; return n; }); setTimeout(() => nextRef.current(), 0); }} />
           : <Question q={q} picked={picked} answer={answer} lemmasById={lemmasById} />}
       </div>
       {picked !== null && q.kind !== "match" && (
-        <div className={"verdict " + (q.options[picked].id === q.id ? "good" : "bad")}>
-          <div>{q.options[picked].id === q.id ? <b>{t("correct")}</b> : <><b>{t("wrong")}</b> <Arabic>{q.lemma.ar}</Arabic> — {meaning(q.lemma)}</>}</div>
-          <button className="btn" onClick={next}>{t("next")}</button>
-        </div>
+        <button className={"verdict " + (q.options[picked].id === q.id ? "good" : "bad")} onClick={next} aria-label={t("next")}>
+          <span>{q.options[picked].id === q.id ? <b>{t("correct")}</b> : <><b>{t("wrong")}</b> <Arabic>{q.lemma.ar}</Arabic> — {meaning(q.lemma)}</>}</span>
+          <i className="verdict-timer" style={{ animationDuration: q.options[picked].id === q.id ? "650ms" : "1500ms" }} />
+        </button>
       )}
     </div>
   );
@@ -79,7 +83,7 @@ function Match({ pairs, onFinish }) {
   const left = useMemo(() => [...pairs].sort(() => Math.random() - 0.5), [pairs]);
   const right = useMemo(() => [...pairs].sort(() => Math.random() - 0.5), [pairs]);
   const [sel, setSel] = useState(null), [done, setDone] = useState({}), [bad, setBad] = useState(null), [miss, setMiss] = useState(0);
-  useEffect(() => { if (Object.keys(done).length === pairs.length) { const tm = setTimeout(() => onFinish(Math.max(0, pairs.length - miss)), 450); return () => clearTimeout(tm); } }, [done]);
+  useEffect(() => { if (Object.keys(done).length === pairs.length) { const tm = setTimeout(() => onFinish(Math.max(0, pairs.length - miss)), 280); return () => clearTimeout(tm); } }, [done]);
   const tap = (side, id) => {
     if (done[id]) return;
     if (!sel || sel.side === side) { setSel({ side, id }); return; }

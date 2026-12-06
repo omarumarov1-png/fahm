@@ -2,9 +2,10 @@
 import { useSyncExternalStore } from "react";
 const KEY = "fahm-v1";
 const DAY = 86400000;
-const blank = () => ({ known: {}, lessonsDone: {}, keysDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Ghamadi_40kbps", theme: "auto", silent: false, listenEx: true } });
+const blank = () => ({ known: {}, lessonsDone: {}, keysDone: {}, xp: 0, days: [], settings: { lang: "ru", translit: true, size: 1, reciter: "Ghamadi_40kbps", theme: "light", silent: false, listenEx: true } });
 let state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return blank(); } })();
 state.settings = { ...blank().settings, ...(state.settings || {}) };
+if (!state.settings.themeSet) state.settings = { ...state.settings, theme: "light" };   // white mushaf page is the default for everyone
 if (!state.settings.reciterSet) state.settings = { ...state.settings, reciter: "Ghamadi_40kbps" };
 const subs = new Set();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } subs.forEach((f) => f()); };

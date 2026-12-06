@@ -11,8 +11,11 @@ export default function Home({ data, go }) {
   const due = dueIds().length;
   return (
     <div className="page home">
-      <div className="top-tools"><button className="x moon" aria-label={t("night")} title={t("night")} onClick={() => { const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches); setSetting("theme", dark ? "light" : "dark"); }}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" /></svg></button></div>
+      <div className="top-tools">{(() => { const dark = st.settings.theme === "dark";
+        return <button className="x moon" aria-label={dark ? t("themeLight") : t("night")} title={dark ? t("themeLight") : t("night")} onClick={() => { setSetting("theme", dark ? "light" : "dark"); setSetting("themeSet", true); }}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{dark
+            ? <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></g>
+            : <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" />}</svg></button>; })()}</div>
       <section className="hero">
         <div className="medallion"><Rosette /><Ring value={cov} size={176}><b>{(cov * 100).toFixed(1)}%</b><span>{t("ofQuran")}</span></Ring></div>
         <p className="hero-sub">{t("know")} <b>{(cov * 100).toFixed(1)}%</b> {t("ofQuran")}</p>
