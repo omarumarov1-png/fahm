@@ -2,6 +2,7 @@ import Ring from "../components/Ring";
 import Arabic from "../components/Arabic";
 import { Rosette, Star8, toAr, Divider } from "../components/Ornaments";
 import { lessonCount, lessonWords } from "../data";
+import Ayah from "../components/Ayah";
 import { coverage, dueIds, setSetting, streak, useStore } from "../store";
 import { meaning, t } from "../i18n";
 export default function Home({ data, go }) {
@@ -29,6 +30,16 @@ export default function Home({ data, go }) {
           {due > 0 && <button className="btn alt" onClick={() => go("review")}>{t("review")} · {due}</button>}
         </div>
       </section>
+      {st.lastRead && (() => { const m = data.surahs[st.lastRead.s - 1];
+        return <button className="resume" onClick={() => go(`read/${st.lastRead.s}/${st.lastRead.a}`)}><span className="resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zm0 0v13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg></span>
+          <span className="resume-t"><small>{t("continueReading")}</small><b>{m.name} · {st.lastRead.s}:{st.lastRead.a}</b></span><Arabic size={1.25}>{m.ar}</Arabic></button>; })()}
+      {(() => { // verse of the day: same short ayah for everyone on a given date
+        const keys = Object.keys(data.examples).filter((k) => { const n = data.examples[k].w.length; return n >= 4 && n <= 10; }).sort();
+        const k = keys[(Math.floor(Date.now() / 86400000) * 7919) % keys.length]; if (!k) return null; const [su, ay] = k.split(":"); const m = data.surahs[+su - 1];
+        return <><Divider /><h2 className="sec">{t("verseDay")}</h2>
+          <div className="vday"><Ayah k={k} ayah={data.examples[k]} lemmasById={data.byId} label={st.settings.lang === "en" ? m.name : `${m.name} · ${m.ru}`} size={1.45} />
+            <button className="btn ghost vday-go" onClick={() => go(`read/${su}/${ay}`)}>{t("openSurah")} →</button></div></>;
+      })()}
       <Divider /><h2 className="sec">{t("keys")}</h2>
       <p className="hint">{t("keysHint")}</p>
       <div className="keys-row">{data.affixes.lessons.map((ids, i) => { const done = (st.keysDone || {})[i];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { resetAll, setSetting, useStore } from "../store";
+import { exportProgress, importProgress, resetAll, setSetting, useStore } from "../store";
 import { t } from "../i18n";
 import Arabic from "../components/Arabic";
 import { RECITERS } from "../data";
@@ -16,8 +16,24 @@ export default function Settings() {
       <div className="set col"><span>{t("reciter")}</span><div className="seg">{Object.entries(RECITERS).map(([v, l]) => <button key={v} aria-pressed={s.reciter === v} onClick={() => { setSetting("reciter", v); setSetting("reciterSet", true); }}>{l}</button>)}</div><p className="muted small">{t("reciterNote")}</p></div>
       <div className="set col"><span>{t("textSize")}</span><input type="range" min="0.8" max="1.6" step="0.1" value={s.size} onChange={(e) => setSetting("size", +e.target.value)} />
         <Arabic size={1.6}>ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</Arabic></div>
+      <Transfer />
       <div className="set col"><span>{t("about")}</span><p className="muted small">{t("sources")}</p></div>
       <button className={"btn " + (sure ? "danger" : "ghost")} onClick={() => { if (sure) { resetAll(); setSure(false); } else setSure(true); }}>{sure ? t("resetSure") : t("reset")}</button>
+    </div>
+  );
+}
+
+function Transfer() {
+  const [code, setCode] = useState(""); const [msg, setMsg] = useState(""); const [shown, setShown] = useState("");
+  const copy = () => { const c = exportProgress(); setShown(c);
+    navigator.clipboard && navigator.clipboard.writeText(c).then(() => setMsg(t("copied")), () => setMsg("")); };
+  return (
+    <div className="set col transfer"><span>{t("transfer")}</span><p className="muted small">{t("transferHint")}</p>
+      <button className="btn" onClick={copy}>{t("copyCode")}</button>
+      {shown && <textarea className="code" readOnly value={shown} onFocus={(e) => e.target.select()} rows={3} />}
+      <textarea className="code" placeholder={t("pasteHere")} value={code} onChange={(e) => { setCode(e.target.value); setMsg(""); }} rows={3} />
+      <button className="btn ghost" disabled={!code.trim()} onClick={() => { const ok = importProgress(code); setMsg(ok ? t("loaded") : t("badCode")); if (ok) setCode(""); }}>{t("load")}</button>
+      {msg && <p className="small transfer-msg">{msg}</p>}
     </div>
   );
 }

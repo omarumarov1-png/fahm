@@ -19,19 +19,19 @@ export default function App() {
   const st = useStore();
   useEffect(() => { const th = st.settings.theme || "auto"; if (th === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", th); }, [st.settings.theme]);
   const [r, setR] = useState(route()); const [data, setData] = useState(null); const [err, setErr] = useState(null);
-  useEffect(() => { const f = () => { setR(route()); window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => { const f = () => { setR(route()); if (!/^read\/\d+\/\d+/.test(route())) window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   useEffect(() => { Promise.all([loadLemmas(), loadExamples(), loadSurahs(), loadAffixes()]).then(([L, ex, s, af]) =>
     setData({ ...L, examples: ex, surahs: s, affixes: af, byId: Object.fromEntries(L.lemmas.map((l) => [l.id, l])), lemmas: L.lemmas })).catch(setErr); }, []);
   const go = (p) => { location.hash = "/" + p; };
   if (err) return <div className="page center"><p>Не удалось загрузить данные. Проверьте интернет и обновите страницу.</p></div>;
   if (!data) return <div className="page center"><div className="spinner" /></div>;
-  const [a, b] = r.split("/");
+  const [a, b, c] = r.split("/");
   const full = a === "lesson" || a === "review" || a === "keys";
   let screen;
   if (a === "lesson") screen = b < Math.ceil(data.lemmas.length / 5) ? <Lesson key={b} data={data} idx={+b} go={go} /> : <Home data={data} go={go} />;
   else if (a === "review") screen = <Review data={data} go={go} />;
   else if (a === "keys") screen = <Keys key={b} data={data} idx={Math.min(+b || 0, data.affixes.lessons.length - 1)} go={go} />;
-  else if (a === "read") screen = b ? <Surah data={data} s={+b} go={go} /> : <SurahList data={data} go={go} />;
+  else if (a === "read") screen = b ? <Surah data={data} s={Math.min(Math.max(1, +b || 1), 114)} v={+c || 0} go={go} /> : <SurahList data={data} go={go} />;
   else if (a === "settings") screen = <Settings />;
   else screen = <Home data={data} go={go} />;
   const tab = (id, label, icon) => <button aria-current={(a || "") === id} onClick={() => go(id)}><span className="ti">{icon}</span>{label}</button>;
