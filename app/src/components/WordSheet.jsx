@@ -1,0 +1,26 @@
+import Arabic from "./Arabic";
+import AudioBtn from "./AudioBtn";
+import { wordAudio, WORDS_PER_LESSON } from "../data";
+import { meaning, t } from "../i18n";
+import { useStore } from "../store";
+export default function WordSheet({ w, k, i, lemma, onClose }) {
+  const st = useStore();
+  return (
+    <div className="sheet-wrap" onClick={onClose}>
+      <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog">
+        <div className="grip" />
+        <div className="sheet-top"><Arabic size={2.2}>{w[0]}</Arabic><AudioBtn url={wordAudio(k, i + 1)} big /></div>
+        {st.settings.translit && <p className="tl-big">{w[1]}</p>}
+        <p className="wbw">{w[2]}</p>
+        {lemma ? (
+          <div className="lemma-box">
+            <div><Arabic size={1.4}>{lemma.ar}</Arabic> — <b>{meaning(lemma)}</b></div>
+            <div className="muted">{lemma.root ? <>{t("root")}: <Arabic size={1.15}>{lemma.root.split("").join(" ")}</Arabic> · </> : ""}{t("meets")} {lemma.count} {t("times")}</div>
+            <div className="muted">{st.known[lemma.id] ? "✓ " + t("learned") : `${t("learnThis")} ${Math.floor((lemma.id - 1) / WORDS_PER_LESSON) + 1}`}</div>
+          </div>
+        ) : null}
+        <button className="btn ghost" onClick={onClose}>OK</button>
+      </div>
+    </div>
+  );
+}

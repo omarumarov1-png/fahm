@@ -1,0 +1,21 @@
+// Static data shipped with the app (built by ~/fahm/pipeline from Quranic Arabic Corpus + quran.com)
+const BASE = import.meta.env.BASE_URL;
+const cache = {};
+const get = (p) => (cache[p] ||= fetch(BASE + p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); }));
+
+export const loadLemmas = () => get("data/lemmas.json");      // {lemmas:[{id,ar,root,pos,count,ru,en,forms,ex}], counts:[...], totalWords}
+export const loadExamples = () => get("data/examples.json");  // {"s:a": {w:[[ar,translit,en,lemmaRank]], ru, en}}
+export const loadSurahs = () => get("data/surahs.json");
+export const loadSurah = (s) => get(`data/quran/${String(s).padStart(3, "0")}.json`);
+
+export const WORDS_PER_LESSON = 5;
+export const lessonCount = (lemmas) => Math.ceil(lemmas.length / WORDS_PER_LESSON);
+export const lessonWords = (lemmas, i) => lemmas.slice(i * WORDS_PER_LESSON, (i + 1) * WORDS_PER_LESSON);
+
+const p3 = (n) => String(n).padStart(3, "0");
+export const wordAudio = (key, wordIndex) => { const [s, a] = key.split(":"); return `https://audio.qurancdn.com/wbw/${p3(s)}_${p3(a)}_${p3(wordIndex)}.mp3`; };
+export const ayahAudio = (key) => { const [s, a] = key.split(":"); return `https://everyayah.com/data/Alafasy_128kbps/${p3(s)}${p3(a)}.mp3`; };
+
+// where (which word) a lemma appears inside an example ayah
+export const lemmaIndexIn = (ayah, id) => ayah.w.findIndex((w) => w[3] === id);
+export const loadSurahStats = () => get("data/surah_stats.json");   // [{t: total words, c: {lemmaRank: count}}] per surah (top-300 lemmas only)

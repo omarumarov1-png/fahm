@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+import Arabic from "../components/Arabic";
+import Ayah from "../components/Ayah";
+import { loadSurah, loadSurahStats } from "../data";
+import { useStore } from "../store";
+import { t } from "../i18n";
+const pct = (stat, known) => { let n = 0; for (const id in stat.c) if (known[id]) n += stat.c[id]; return n / stat.t; };
+export function SurahList({ data, go }) {
+  const st = useStore(); const [stats, setStats] = useState(null);
+  useEffect(() => { loadSurahStats().then(setStats); }, []);
+  return (
+    <div className="page">
+      <h1 className="title">{t("surahs")}</h1>
+      <div className="slist">
+        {data.surahs.map((s) => { const p = stats ? pct(stats[s.s - 1], st.known) : 0;
+          return (
+            <button key={s.s} className="srow" onClick={() => go(`read/${s.s}`)}>
+              <span className="snum">{s.s}</span>
+              <span className="sname"><b>{s.name}</b><small>{st.settings.lang === "en" ? s.en : s.ru} · {s.verses}</small></span>
+              <span className="sright"><Arabic size={1.3}>{s.ar}</Arabic><span className="mini"><i style={{ width: `${p * 100}%` }} /></span></span>
+            </button>
+          ); })}
+      </div>
+    </div>
+  );
+}
+export function Surah({ data, s, go }) {
+  const [d, setD] = useState(null); const st = useStore();
+  useEffect(() => { setD(null); loadSurah(s).then(setD); window.scrollTo(0, 0); }, [s]);
+  const meta = data.surahs[s - 1];
+  if (!d) return <div className="page center"><div className="spinner" /></div>;
+  let tot = 0, kn = 0; d.v.forEach((v) => v.w.forEach((w) => { tot++; if (w[3] && st.known[w[3]]) kn++; }));
+  return (
+    <div className="page reader">
+      <div className="reader-head">
+        <button className="x" onClick={() => go("read")}>←</button>
+        <div><Arabic size={1.6}>{meta.ar}</Arabic><p className="muted">{meta.name} · {Math.round((kn / tot) * 100)}% {t("understood")}</p></div>
+      </div>
+      <p className="hint">{t("tapWord")}</p>
+      {s !== 1 && s !== 9 && <p className="basmala"><Arabic size={1.6}>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</Arabic></p>}
+      {d.v.map((v) => <Ayah key={v.a} k={`${s}:${v.a}`} ayah={v} lemmasById={data.byId} size={1.45} />)}
+      <div className="reader-nav">
+        {s > 1 && <button className="btn ghost" onClick={() => go(`read/${s - 1}`)}>← {data.surahs[s - 2].name}</button>}
+        {s < 114 && <button className="btn ghost" onClick={() => go(`read/${s + 1}`)}>{data.surahs[s].name} →</button>}
+      </div>
+    </div>
+  );
+}
