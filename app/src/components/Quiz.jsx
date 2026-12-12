@@ -24,7 +24,7 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
     const ok = q.options[k].id === q.id; setPicked(k);
     grade(q.id, ok); buzz(ok ? 15 : [30, 40, 30]);
     setScore((s) => { const n = { right: s.right + (ok ? 1 : 0), total: s.total + 1 }; latest.current = n; return n; });
-    timer.current = setTimeout(() => nextRef.current(), ok ? 650 : 1500);      // move on by itself; a tap skips the wait
+    timer.current = setTimeout(() => nextRef.current(), ok ? 550 : 1200);      // move on by itself; a tap skips the wait
     if (q.audio && (q.kind === "meaning" || q.kind === "arabic")) play(q.audio, null, { auto: true });   // hear the word after answering (off in silent mode)
   };
   return (
@@ -41,7 +41,7 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
       {picked !== null && q.kind !== "match" && (
         <button className={"verdict " + (q.options[picked].id === q.id ? "good" : "bad")} onClick={next} aria-label={t("next")}>
           <span>{q.options[picked].id === q.id ? <b>{t("correct")}</b> : <><b>{t("wrong")}</b> <Arabic>{q.lemma.ar}</Arabic> — {meaning(q.lemma)}</>}</span>
-          <i className="verdict-timer" style={{ animationDuration: q.options[picked].id === q.id ? "650ms" : "1500ms" }} />
+          <i className="verdict-timer" style={{ animationDuration: q.options[picked].id === q.id ? "550ms" : "1200ms" }} />
         </button>
       )}
     </div>
