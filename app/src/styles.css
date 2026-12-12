@@ -224,3 +224,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .resume-t { display: grid; flex: 1; min-width: 0; line-height: 1.25; } .resume-t small { color: var(--muted); font-size: 12.5px; }
 
 .transfer { gap: 10px; } .code { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--paper); color: var(--ink); resize: vertical; word-break: break-all; } .transfer-msg { margin: 0; color: var(--acc); font-weight: 600; }
+
+.top-tools { gap: 8px; } .x.snd.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }

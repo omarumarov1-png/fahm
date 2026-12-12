@@ -2,6 +2,7 @@
 let el = null, current = null, onEnd = null;
 import { getState } from "./store";
 export function play(url, done, { auto = false } = {}) {
+  if (getState().settings.muted) { done && done(); return false; }   // sound switched off: nothing plays at all
   if (auto && getState().settings.silent) { done && done(); return false; }   // silent mode: nothing plays by itself
   if (!el) { el = new Audio(); el.preload = "auto"; window.__fahmAudio = el; el.addEventListener("ended", () => { current = null; onEnd && onEnd(); }); }
   if (current === url && !el.paused) { el.pause(); current = null; onEnd && onEnd(); return false; }

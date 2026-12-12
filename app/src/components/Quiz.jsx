@@ -48,13 +48,7 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
   );
 }
 
-export function SilentBtn() {
-  const s = useStore().settings;
-  return <button className="x snd" aria-label={s.silent ? "sound off" : "sound on"} title={s.silent ? t("silentOn") : t("silentOff")} onClick={() => setSetting("silent", !s.silent)}>
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />{s.silent
-      ? <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      : <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />}</svg></button>;
-}
+export { default as SilentBtn } from "./SoundBtn";
 function Question({ q, picked, answer, lemmasById }) {
   const l = q.lemma;
   const heads = {
