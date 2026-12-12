@@ -25,3 +25,10 @@ export const loadSurahStats = () => get("data/surah_stats.json");   // [{t: tota
 // affix ("keys") track: prefixes/suffixes with examples; AFFIX map is used by the word sheet everywhere
 export const AFFIX = {};
 export const loadAffixes = () => get("data/affixes.json").then((d) => { d.items.forEach((it) => { AFFIX[it.id] = it; }); return d; });
+
+// phrase & ayah courses (pipeline/build_phrases.py): index + chunks of 20 lessons, loaded on demand
+export const loadPhrIndex = () => get("data/phrases/index.json");   // {size, lessons:[[words, previewAr, previewRu]]}
+export const loadPhrLesson = (i) => loadPhrIndex().then((x) => get(`data/phrases/c${Math.floor(i / x.size)}.json`).then((c) => c[i % x.size]));
+export const loadAyaIndex = () => get("data/ayat/index.json");      // {size, lessons:[[minWords, maxWords, firstKey]]}
+export const loadAyaLesson = (i) => loadAyaIndex().then((x) => get(`data/ayat/c${Math.floor(i / x.size)}.json`).then((c) => c[i % x.size]));
+export const phraseAudio = (p) => p.w.map((_, j) => wordAudio(p.k, p.i + j + 1));

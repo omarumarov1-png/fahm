@@ -1,0 +1,250 @@
+500	لَا يَهْدِى ٱلْقَوْمَ	(does) not guide the people
+501	فِى ٱلْحَيَوٰةِ ٱلدُّنْيَا	in the life (of) the world
+502	بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ	in Allah and the Day [the] Last
+503	مِنَ ٱلسَّمَآءِ مَآءً	from the sky water
+504	إِنَّ ٱلَّذِينَ كَفَرُوا	Indeed those who disbelieve[d]
+505	مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ	(is the) Kingdom (of) the heavens and the earth
+506	مَا كَانُوا يَعْمَلُونَ	(is) what they were doing
+507	وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ	[and] but most (of) the people
+508	مِنْ عِندِ ٱللَّهِ	(is) from Allah
+509	بِكُلِّ شَىْءٍ عَلِيمٌ	of every thing (is) All-Knowing
+510	هُمْ فِيهَا خَـٰلِدُونَ	they in it (will) abide forever
+511	إِن كُنتُم مُّؤْمِنِينَ	if you were believers
+512	إِنَّ ٱلَّذِينَ ءَامَنُوا	Indeed those who believed
+513	بِمَا كُنتُمْ تَعْمَلُونَ	of what you used to do
+514	ٱلَّذِينَ أُوتُوا ٱلْكِتَـٰبَ	those who were given the Book
+515	وَٱللَّهُ بِمَا تَعْمَلُونَ	And Allah of what you do
+516	مَن يَشَآءُ وَٱللَّهُ	whom He wills And Allah
+517	ٱلَّذِينَ لَا يُؤْمِنُونَ	(of) those who (do) not believe
+518	فِى ضَلَـٰلٍ مُّبِينٍ	in error manifest
+519	وَٱللَّهُ عَلِيمٌ حَكِيمٌ	And Allah (is) All-Knowing All-Wise
+520	وَٱللَّهُ غَفُورٌ رَّحِيمٌ	And Allah (is) Oft-Forgiving Most Merciful
+521	كَانُوا بِهِ يَسْتَهْزِءُونَ	they used to [at it] mock
+522	فِى ٱلدُّنْيَا وَٱلْـَٔاخِرَةِ	in the world and the Hereafter
+523	مَآ أَنزَلَ ٱللَّهُ	what has revealed Allah
+524	وَلَوْ شَآءَ ٱللَّهُ	And if had willed Allah
+525	مَن فِى ٱلسَّمَـٰوَٰتِ	whatever (is) in the heavens
+526	وَلَهُمْ عَذَابٌ أَلِيمٌ	and for them (is) a punishment painful
+527	بِمَا تَعْمَلُونَ بَصِيرٌ	of what you do (is) All-Seer
+528	وَٱعْلَمُوٓا أَنَّ ٱللَّهَ	and know that Allah
+529	عَلِيمٌ بِذَاتِ ٱلصُّدُورِ	(is) All-Knowing of what (is in) the breasts
+530	إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ	to a path straight
+531	إِلَىٰ يَوْمِ ٱلْقِيَـٰمَةِ	on (the) Day (of) [the] Resurrection
+532	وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ	And He (is) the All-Mighty the All-Wise
+533	وَهُمْ لَا يُظْلَمُونَ	and they not will be wronged
+534	إِلَىٰٓ أَجَلٍ مُّسَمًّى	for a term fixed
+535	خَـٰلِدِينَ فِيهَآ أَبَدًا	will abide in it forever
+536	وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ	Woe that Day to the deniers
+537	أَنَّ ٱللَّهَ يَعْلَمُ	that Allah knows
+538	ٱلَّذِى جَعَلَ لَكُمُ	The One Who made for you
+539	إِنَّ ٱللَّهَ يُحِبُّ	indeed Allah loves
+540	إِنَّ ٱللَّهَ عَلِيمٌ	Indeed Allah (is) All-Knowing
+541	ذَٰلِكَ عَلَى ٱللَّهِ	that for Allah
+542	فِى قُلُوبِهِم مَّرَضٌ	In their hearts (is) a disease
+543	وَهُمْ لَا يَشْعُرُونَ	while they (did) not perceive
+544	عَلَى ٱللَّهِ ٱلْكَذِبَ	about Allah the lie
+545	بِمَا كَانُوا يَعْمَلُونَ	about what they used to do
+546	وَقَالَ ٱلَّذِينَ كَفَرُوا	And said those who disbelieved
+547	فَٱتَّقُوا ٱللَّهَ وَأَطِيعُونِ	So fear Allah and obey me
+548	لَا رَيْبَ فِيهِ	no doubt in it
+549	فِى ٱلْأَرْضِ جَمِيعًا	(is) in the earth all
+550	بِمَآ أَنزَلَ ٱللَّهُ	in what has revealed Allah
+551	يَشَآءُ مِنْ عِبَادِهِ	He wills from His servants
+552	كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ	Thus makes clear Allah
+553	ٱللَّهُ ٱلَّذِينَ ءَامَنُوا	Allah those who believe[d]
+554	ٱللَّهِ مِن شَىْءٍ	other than Allah any thing
+555	عِيسَى ٱبْنُ مَرْيَمَ	Isa son (of) Maryam
+556	بَعْضُهُمْ عَلَىٰ بَعْضٍ	some of them [on] others
+557	إِلَّآ أَن قَالُوا	except that they said
+558	ٱللَّهُ مِن فَضْلِهِ	Allah of His Grace
+559	إِلَّا بِإِذْنِ ٱللَّهِ	except by permission (of) Allah
+560	مَا كُنتُمْ تَعْمَلُونَ	(for) what you used (to) do
+561	أَرْسَلْنَا مِن قَبْلِكَ	We sent before you before you
+562	وَٱللَّهُ سَمِيعٌ عَلِيمٌ	And Allah (is) All-Hearing All-Knowing
+563	ٱلْحَمْدُ لِلَّهِ ٱلَّذِى	(All) the praises and thanks (be) to Allah the One Who
+564	بِمَا كَانُوا يَكْسِبُونَ	for what they used to earn
+565	ٱللَّهَ شَدِيدُ ٱلْعِقَابِ	Allah (is) severe (in) retribution
+566	لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ	(be) to Allah the Lord of the universe
+567	ٱلْأَرْضَ بَعْدَ مَوْتِهَا	(to) the earth after its death
+568	رَبُّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ	(the) Lord (of) the heavens and the earth
+569	لَهُ كُن فَيَكُونُ	to it Be and it becomes
+570	عَلَىٰ مَن يَشَآءُ	on whom He wills
+571	وَمَا كَانَ ٱللَّهُ	And not will Allah
+572	وَمَن فِى ٱلْأَرْضِ	and whoever (is) in the earth
+573	لَهُمْ عَذَابٌ أَلِيمٌ	for them (is) a punishment painful
+574	عَذَابَ يَوْمٍ عَظِيمٍ	punishment (of) a Day Mighty
+575	ذَٰلِكَ بِأَنَّ ٱللَّهَ	That (is) because Allah
+576	ٱللَّهَ عَزِيزٌ حَكِيمٌ	Allah (is) All-Mighty All-Wise
+577	ذَٰلِكُمْ خَيْرٌ لَّكُمْ	That (is) better for you
+578	خَبِيرٌ بِمَا تَعْمَلُونَ	(is) All-Aware of what you do
+579	ٱلَّذِينَ أُوتُوا ٱلْعِلْمَ	those who were given the knowledge
+580	وَٱلَّذِينَ ءَامَنُوا مَعَهُ	and those who believed with him
+581	ٱلظُّلُمَـٰتِ إِلَى ٱلنُّورِ	[the] darkness towards [the] light
+582	تِلْكَ ءَايَـٰتُ ٱلْكِتَـٰبِ	These (are the) verses (of) the Book
+583	ٱلَّذِينَ كَذَّبُوا بِـَٔايَـٰتِنَا	(of) those who denied Our Signs
+584	إِلَّا مِن بَعْدِ	except from after
+585	إِلَّا مَا شَآءَ	except (for) what wills
+586	إِن شَآءَ ٱللَّهُ	if wills Allah
+587	إِلَّا فِى كِتَـٰبٍ	but (is) in a Record
+588	إِنَّهُ لَا يُحِبُّ	Indeed, He (does) not love
+589	وَإِذْ قَالَ مُوسَىٰ	And when said Musa
+590	إِنَّهُ لَا يُفْلِحُ	Indeed not will be successful
+591	وَلَا هُمْ يُنصَرُونَ	and not they will be helped
+592	ٱلْحَقُّ مِن رَّبِّكَ	The Truth (is) from your Lord
+593	إِنَّ ٱللَّهَ سَمِيعٌ	Indeed Allah (is) All-Hearing
+594	وَٱللَّهُ لَا يُحِبُّ	And Allah (does) not love
+595	إِنَّ ٱللَّهَ عَزِيزٌ	Indeed Allah (is) All-Mighty
+596	يَخْلُقُ مَا يَشَآءُ	creates what He wills
+597	يَدْعُونَ مِن دُونِهِ	they invoke besides Him besides Him
+598	فَهَلْ مِن مُّدَّكِرٍ	so is (there) any who will receive admonition
+599	ٱللَّهَ سَمِيعٌ عَلِيمٌ	Allah (is) All-Hearing All-Knowing
+600	ٱللَّهَ قَرْضًا حَسَنًا	(to) Allah a loan good
+601	وَلِيًّا وَلَا نَصِيرًا	any ally and not any helper
+602	بِٱلَّتِى هِىَ أَحْسَنُ	with that which (is) best
+603	إِنَّ ٱلْمُتَّقِينَ فِى	Indeed the righteous (will be) in
+604	لَوْ كَانُوا يَعْلَمُونَ	if they were (to) know
+605	مِّنْ أَهْلِ ٱلْكِتَـٰبِ	from (the) People (of) the Book
+606	وَٱللَّهُ أَعْلَمُ بِمَا	And Allah knows better [of] what
+607	وَٱللَّهُ وَٰسِعٌ عَلِيمٌ	And Allah (is) All-Encompassing All-Knowing
+608	لَوْلَآ أُنزِلَ عَلَيْهِ	Why has not been sent down to him
+609	هُوَ ٱلْفَوْزُ ٱلْعَظِيمُ	it (is) the success great
+610	بِمَا قَدَّمَتْ أَيْدِيهِمْ	because (of what) sent ahead their hands
+611	عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ	on (the) way (the) straight
+612	ذَٰلِكُمُ ٱللَّهُ رَبُّكُمْ	That (is) Allah your Lord
+613	فَأَمَّا ٱلَّذِينَ ءَامَنُوا	Then as for those who believed
+614	وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ	and He (is) the All-Hearing the All-Knowing
+615	قُلْ يَـٰٓأَهْلَ ٱلْكِتَـٰبِ	Say O People (of) the Book
+616	وَٱلْأَرْضَ وَمَا بَيْنَهُمَا	and the earth and what (is) between them
+617	وَٱتَّقُوا ٱللَّهَ وَٱعْلَمُوٓا	And fear Allah and know
+618	ٱلَّذِينَ خَسِرُوٓا أَنفُسَهُمْ	Those who have lost themselves
+619	سُبْحَـٰنَهُ وَتَعَـٰلَىٰ عَمَّا	Glorified is He and Exalted above what
+620	وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ	and out of what We have provided them they spend
+621	وَأُولَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ	and those they (are) the successful ones
+622	فَأُولَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ	then those they (are) the wrongdoers
+623	مِن كُلِّ شَىْءٍ	of every thing
+624	بِهِ مَن يَشَآءُ	with it whom He wills
+625	ٱللَّهِ مِن بَعْدِ	(of) Allah from after
+626	قَالَ رَبِّ إِنِّى	He said O my Lord Indeed, I
+627	ٱللَّهِ إِن كُنتُمْ	Allah if you are
+628	ٱدْعُ لَنَا رَبَّكَ	Pray for us (to) your Lord
+629	بَلْ أَنتُمْ قَوْمٌ	Nay you (are) a people
+630	لَهُم مِّنَ ٱللَّهِ	They will not have from Allah
+631	إِلَّا فِى ضَلَـٰلٍ	but in error
+632	ٱلَّذِى كُنتُم بِهِ	which you used (to) [in it]
+633	بَعْدِ مَا تَبَيَّنَ	after [what] became clear
+634	يَهْدِى مَن يَشَآءُ	He guides whom He wills
+635	إِنَّ هَـٰذَا لَهُوَ	Indeed this surely it (is)
+636	وَلَا هُمْ يُنظَرُونَ	and not they will be reprieved
+637	بِهِ ٱلْأَرْضَ بَعْدَ	thereby (to) the earth after
+638	مِنَ ٱللَّهِ شَيْـًٔا	against Allah (in) anything
+639	لَهُمْ عَذَابٌ شَدِيدٌ	for them (is) a punishment severe
+640	ٱلَّذِينَ كَفَرُوا فِى	(of) those who disbelieved in
+641	أَنِ ٱعْبُدُوا ٱللَّهَ	that You worship Allah
+642	فِى هَـٰذِهِ ٱلدُّنْيَا	in this [the] world
+643	ٱتَّخَذُوا مِن دُونِهِٓ	have taken besides Him besides Him
+644	وَلَهُمْ عَذَابٌ عَظِيمٌ	And for them (is) a punishment great
+645	إِلَّا ٱلَّذِينَ تَابُوا	Except those who repent[ed]
+646	فِى هَـٰذَا ٱلْقُرْءَانِ	in this the Quran
+647	أَءِلَـٰهٌ مَّعَ ٱللَّهِ	Is there any god with Allah
+648	بِمَا كَانُوا يَفْسُقُونَ	because they were defiantly disobeying
+649	ٱلَّذِينَ لَا يَعْلَمُونَ	those who (do) not know
+650	وَٱللَّهُ عَزِيزٌ حَكِيمٌ	And Allah (is) All-Mighty All-Wise
+651	مِمَّا رَزَقَكُمُ ٱللَّهُ	of what has provided you Allah
+652	إِلَىٰ يَوْمِ يُبْعَثُونَ	till (the) Day they are raised up
+653	وَٱذْكُرْ فِى ٱلْكِتَـٰبِ	And mention in the Book
+654	لَهُم مَّغْفِرَةٌ وَأَجْرٌ	for them (is) forgiveness and a reward
+655	مِّن رَّبِّ ٱلْعَـٰلَمِينَ	from (the) Lord (of) the worlds
+656	كُنتُمْ فِيهِ تَخْتَلِفُونَ	you were [in it] differing
+657	أُولَـٰٓئِكَ لَهُمْ عَذَابٌ	Those for them (is) a punishment
+658	وَكَفَىٰ بِٱللَّهِ وَكِيلًا	And sufficient is Allah (as) a Trustee
+659	وَمَآ أَنتُم بِمُعْجِزِينَ	And not (can) you escape (it)
+660	وَيَوْمَ تَقُومُ ٱلسَّاعَةُ	And (the) Day will (be) established the Hour
+661	هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ	This (is) the path straight
+662	ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ	That (is) the success (the) great
+663	مِّنَ ٱلسَّمَآءِ وَٱلْأَرْضِ	from the heaven and the earth
+664	إِلَىٰ فِرْعَوْنَ وَمَلَإِيهِ	to Firaun and his chiefs
+665	فِى طُغْيَـٰنِهِمْ يَعْمَهُونَ	in their transgression they wander blindly
+666	ٱللَّهَ وَأَطِيعُوا ٱلرَّسُولَ	Allah and obey the Messenger
+667	بَعْضُهُمْ أَوْلِيَآءُ بَعْضٍ	Some of them (are) allies (to) others
+668	وَسَخَّرَ ٱلشَّمْسَ وَٱلْقَمَرَ	and subjected the sun and the moon
+669	وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ	and upon their Lord they put their trust
+670	عَـٰلِمُ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ	(He is) All-Knower (of) the unseen and the seen
+671	ٱلَّذِينَ ءَاتَيْنَـٰهُمُ ٱلْكِتَـٰبَ	Those We have given them the Book
+672	وَٱلَّذِينَ كَذَّبُوا بِـَٔايَـٰتِنَا	And those who rejected Our Verses
+673	لَكُم مَّا فِى	for you what (is) in
+674	أَوْ مَا مَلَكَتْ	or what possesses
+675	مِن كُلِّ أُمَّةٍ	from every nation
+676	أَوْ عَلَىٰ سَفَرٍ	or on a journey
+677	بِهَآ أَوْ دَيْنٍ	[of which] or any debt
+678	أَيْنَ مَا كُنتُمْ	Where are those (whom) you used to
+679	وَلَمْ يَكُن لَّهُ	and not is for Him
+680	ضَرًّا وَلَا نَفْعًا	any harm and not any benefit
+681	فِى كِتَـٰبِ ٱللَّهِ	in (the) Book (of) Allah
+682	وَهُوَ ٱلَّذِى خَلَقَ	And (it is) He Who created
+683	خَـٰلِقُ كُلِّ شَىْءٍ	(the) Creator (of) every thing
+684	فَإِذَا جَآءَ وَعْدُ	So when came (the) promise
+685	حَتَّىٰٓ إِذَا بَلَغَ	Until when he reached
+686	وَنُفِخَ فِى ٱلصُّورِ	and (will be) blown in the trumpet
+687	عَلَىٰ مَا يَقُولُونَ	over what they say
+688	هَلْ أَتَىٰكَ حَدِيثُ	Has reached you (the) narration
+689	وَمَنْ أَظْلَمُ مِمَّن	And who (is) more unjust than (one) who
+690	فَلَآ إِثْمَ عَلَيْهِ	then no sin on him
+691	مِن كُلِّ ٱلثَّمَرَٰتِ	of all (kinds) (of) [the] fruits
+692	شَيْـًٔا إِنَّ ٱللَّهَ	(in) anything Indeed Allah
+693	فَهُمْ لَا يُؤْمِنُونَ	then they (do) not believe
+694	سَآءَ مَا يَحْكُمُونَ	Evil (is) what they judge
+695	ضَرَبَ ٱللَّهُ مَثَلًا	Allah sets forth Allah sets forth the example
+696	رَحْمَةً مِّن رَّبِّكَ	a mercy from your Lord
+697	مِن دُونِهِٓ ءَالِهَةً	besides Him besides Him gods
+698	فَكَيْفَ كَانَ نَكِيرِ	and how was My punishment
+699	جَآءَكَ مِنَ ٱلْعِلْمِ	has come to you of the knowledge
+700	مِّنَ ٱللَّهِ وَٱللَّهُ	from Allah And Allah
+701	لَفِى ضَلَـٰلٍ مُّبِينٍ	certainly in (the) error clear
+702	بِكُلِّ شَىْءٍ عَلِيمًا	of every thing All-Knower
+703	إِن يَشَأْ يُذْهِبْكُمْ	If He wills He can take you away
+704	أَوَلَمْ يَرَوْا أَنَّا	Did not they see that We
+705	فِى جَنَّـٰتٍ وَعُيُونٍ	(will be) in Gardens and water springs
+706	مَنْ أُوتِىَ كِتَـٰبَهُ	(him) who is given his record
+707	تُفْسِدُوا فِى ٱلْأَرْضِ	spread corruption in the earth
+708	بَعْضُهُمْ إِلَىٰ بَعْضٍ	some of them with some (others)
+709	مِنَ ٱلَّذِينَ ءَامَنُوا	[of] those who believe[d]
+710	فَلَا جُنَاحَ عَلَيْكُمْ	then (there is) no blame on you
+711	وَلَا جُنَاحَ عَلَيْكُمْ	And (there is) no blame upon you
+712	لَهُمْ عَذَابًا أَلِيمًا	for them a punishment painful
+713	فِى ٱلْبَرِّ وَٱلْبَحْرِ	(is) in the land and in the sea
+714	فِى جَنَّـٰتِ ٱلنَّعِيمِ	in Gardens (of) Delight
+715	إِلَّا بَشَرٌ مِّثْلُنَا	(are) but a human like us
+716	وَنَحْنُ لَهُ مُسْلِمُونَ	And we to Him (are) submissive
+717	وَٱتْلُ عَلَيْهِمْ نَبَأَ	And recite to them the story
+718	إِنَّا كُنَّا ظَـٰلِمِينَ	Indeed, we were wrongdoers
+719	مِّنَ ٱلْجِنِّ وَٱلْإِنسِ	of the jinn and the men
+720	عَلَىٰ قُلُوبِهِمْ فَهُمْ	over their hearts so they
+721	سُبْحَـٰنَ ٱللَّهِ عَمَّا	Glory be (to) Allah above what
+722	إِلَّا صَيْحَةً وَٰحِدَةً	but a shout one
+723	ٱللَّهُ عَلَىٰ قُلُوبِهِمْ	Allah on their hearts
+724	وَإِن تُصِبْهُمْ سَيِّئَةٌ	And if befalls them any evil
+725	ذَٰلِكَ بِأَنَّهُمْ قَوْمٌ	That (is) because they (are) a people
+726	ٱلَّتِى بَـٰرَكْنَا فِيهَا	which We blessed [in it]
+727	وَسَبِّحْ بِحَمْدِ رَبِّكَ	and glorify with praise (of) your Lord
+728	هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ	He (is) the Oft-returning (to mercy) the Most Merciful
+729	نِعْمَتَ ٱللَّهِ عَلَيْكُمْ	(the) Favors (of) Allah upon you
+730	وَلَا تَكُونُوا كَٱلَّذِينَ	And (do) not be like those who
+731	ٱلَّذِينَ كَفَرُوا مِنْهُمْ	those who disbelieved among them
+732	وَٱتَّقُوا ٱللَّهَ ٱلَّذِىٓ	And fear Allah the One
+733	قُلْ يَـٰٓأَيُّهَا ٱلنَّاسُ	Say O mankind
+734	وَيَغْفِرْ لَكُمْ وَٱللَّهُ	and forgive you And Allah
+735	وَلَقَدْ أَرْسَلْنَا نُوحًا	And verily We sent Nuh
+736	ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ	(is) Allah Lord (of) the worlds
+737	وَلَقَدْ أَرْسَلْنَا مُوسَىٰ	And certainly We sent Musa
+738	كَفَرُوا بِـَٔايَـٰتِ ٱللَّهِ	disbelieve[d] in (the) Verses (of) Allah
+739	جَهَنَّمُ وَبِئْسَ ٱلْمَصِيرُ	(is) hell and wretched (is) the destination
+740	ٱلْقَوْمِ ٱلَّذِينَ كَذَّبُوا	(of) the people who denied
+741	إِلَّا ٱلْبَلَـٰغُ ٱلْمُبِينُ	except the conveyance clear
+742	ٱلَّذِينَ كَفَرُوا لِلَّذِينَ	those who disbelieved to those who
+743	مِنَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ	from the people the wrongdoers
+744	عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ	against the people (who are) disbelieving
+745	أُولَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ	Those they (are) the losers
+746	وَٱللَّهُ عَلِيمٌ بِٱلظَّـٰلِمِينَ	And Allah (is) All-Knower of the wrongdoers
+747	يَسْتَوِى ٱلْأَعْمَىٰ وَٱلْبَصِيرُ	be equal the blind and the seeing one
+748	ٱلْـَٔايَـٰتِ لِقَوْمٍ يَعْلَمُونَ	the Signs for a people (who) know
+749	فَأُولَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ	then those [they] (will be) the successful ones

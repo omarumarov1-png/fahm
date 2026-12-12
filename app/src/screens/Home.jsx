@@ -6,6 +6,7 @@ import { lessonCount, lessonWords } from "../data";
 import Ayah from "../components/Ayah";
 import { coverage, dueIds, setSetting, streak, useStore } from "../store";
 import { meaning, t } from "../i18n";
+import { CoursesHome } from "./Phrases";
 export default function Home({ data, go }) {
   const st = useStore(); const { lemmas, counts, totalWords } = data;
   const cov = coverage(counts, totalWords, st.known); const n = lessonCount(lemmas);
@@ -41,6 +42,8 @@ export default function Home({ data, go }) {
           <div className="vday"><Ayah k={k} ayah={data.examples[k]} lemmasById={data.byId} label={st.settings.lang === "en" ? m.name : `${m.name} · ${m.ru}`} size={1.45} />
             <button className="btn ghost vday-go" onClick={() => go(`read/${su}/${ay}`)}>{t("openSurah")} →</button></div></>;
       })()}
+      <Divider /><h2 className="sec">{t("coursesSec")}</h2>
+      <CoursesHome go={go} />
       <Divider /><h2 className="sec">{t("keys")}</h2>
       <p className="hint">{t("keysHint")}</p>
       <div className="keys-row">{data.affixes.lessons.map((ids, i) => { const done = (st.keysDone || {})[i];

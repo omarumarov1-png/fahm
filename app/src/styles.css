@@ -226,3 +226,55 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .transfer { gap: 10px; } .code { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--paper); color: var(--ink); resize: vertical; word-break: break-all; } .transfer-msg { margin: 0; color: var(--acc); font-weight: 600; }
 
 .top-tools { gap: 8px; } .x.snd.off { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+
+/* phrases & ayat courses (drill styles shared with Бина) */
+.abc-h { font-size: 20px; margin: 0; flex: 1; text-align: center; padding-right: 40px; }
+.abc-home { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; text-align: left; background: var(--card); border: 1px solid var(--gold); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+.abc-home .ar { color: var(--ar-ink); } .abc-home span { display: grid; gap: 2px; min-width: 0; } .abc-home small { color: var(--muted); font-size: 13px; } .abc-home i { color: var(--gold); font-style: normal; font-size: 20px; }
+.abc-home:active, .abc-verse:active { transform: scale(.985); }
+.abc-list { display: grid; gap: 10px; }
+.abc-verse { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); min-width: 0; }
+.abc-verse.done { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); } .abc-vt { display: grid; gap: 2px; min-width: 0; } .abc-vt small { color: var(--muted); font-size: 12.5px; }
+.abc-vh { color: var(--ar-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45vw; }
+.abc-tl { font-size: 30px; font-weight: 700; color: var(--acc); margin: 0; letter-spacing: .02em; }
+.abc-opt-tl { font-size: 19px; letter-spacing: .02em; }
+.abc-fb { border-radius: 16px; padding: 12px 14px; text-align: center; display: flex; flex-wrap: wrap; gap: 6px 8px; justify-content: center; align-items: baseline; }
+.abc-fb.good { background: var(--good-soft); color: var(--good); } .abc-fb.bad { background: var(--bad-soft); color: var(--bad); } .abc-fb .ar { color: var(--ar-ink); }
+.abc-vtitle { flex: 1; display: grid; text-align: center; padding-right: 40px; } .abc-vtitle small { color: var(--muted); font-size: 12.5px; }
+.abc-card { display: grid; gap: 12px; }
+.abc-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 4px; }
+.abc-w { display: grid; justify-items: center; gap: 2px; background: none; border: 1px solid transparent; border-radius: 12px; padding: 6px 6px 4px; transition: background .2s, border-color .2s; }
+.abc-w .ar { color: var(--ar-ink); line-height: 1.5; } .abc-w.hi { background: var(--gold-soft); border-color: var(--gold); }
+.abc-wtl { font-size: 15px; color: var(--acc); font-weight: 600; direction: ltr; } .abc-wtl.veil { color: var(--muted); opacity: .6; }
+.abc-line { margin: 0; font-size: 15px; color: var(--muted); font-style: italic; line-height: 1.5; min-height: 1em; }
+.abc-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.abc-toggle { justify-self: center; } .abc-nav { display: flex; gap: 10px; } .abc-nav .btn { flex: 1; }
+.abc-top { display: grid; gap: 10px; margin: 4px 0 6px; }
+.abc-slow { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 14px; color: var(--muted); font: inherit; font-size: 14px; }
+.abc-slow.on { border-color: var(--gold); background: var(--gold-soft); color: var(--ink); }
+.abc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 5px; position: sticky; top: 0; z-index: 4; }
+.abc-tabs button { border: 0; background: none; border-radius: 12px; padding: 8px 2px; display: grid; gap: 1px; color: var(--muted); font: inherit; min-height: 48px; }
+.abc-tabs button b { font-size: 14.5px; color: var(--ink); } .abc-tabs button small { font-size: 11.5px; }
+.abc-tabs button.on { background: var(--acc); } .abc-tabs button.on b, .abc-tabs button.on small { color: var(--acc-ink); }
+.abc-cont { margin: 4px 0 10px; }
+.abc-tl-s { font-size: 21px; text-align: center; }
+.abc-gloss { margin: 0; color: var(--ink); font-size: 15.5px; } .abc-gloss small { color: var(--muted); font-style: italic; }
+.abc-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 64px; padding: 10px; border: 2px dashed var(--line); border-radius: 16px; }
+.abc-slots.good { border-color: var(--good); background: var(--good-soft); } .abc-slots.bad { border-color: var(--bad); background: var(--bad-soft); }
+.abc-slot { min-width: 64px; min-height: 48px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 4px 10px; color: var(--muted); }
+.abc-slot .ar { color: var(--ar-ink); }
+.abc-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .abc-bank .opt { min-height: 54px; padding: 8px 14px; }
+.abc-w.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.abc-fb.tap { width: 100%; border: 0; font: inherit; cursor: pointer; animation: rise .18s ease-out; }
+.abc-fb.tap .verdict-timer { flex-basis: 100%; margin-top: 4px; }
+.ph-m { font-size: 22px; font-weight: 700; margin: 0; text-align: center; text-wrap: balance; }
+.ph-ctx { display: grid; gap: 6px; text-align: center; } .ph-ctx .ar { color: var(--ar-ink); line-height: 1.9; }
+.ph-ctx .tr { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.5; }
+.ph-home { display: grid; gap: 10px; }
+.ph-lvl { margin: 18px 0 8px; font-size: 15px; color: var(--muted); font-weight: 700; }
+.ph-row.cur { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.ph-row b { font-weight: 600; }
+.ph-num { min-width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.ph-row.done .ph-num { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+.ph-more { justify-self: center; }
+.opt.ph-opt { font-size: 16px; line-height: 1.35; text-align: center; }

@@ -19,6 +19,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           { urlPattern: /\/data\/quran\/\d+\.json(\?.*)?$/, handler: "StaleWhileRevalidate", options: { cacheName: "quran-text-v4", expiration: { maxEntries: 120 } } },
+          { urlPattern: /\/data\/(phrases|ayat)\/[a-z0-9]+\.json(\?.*)?$/, handler: "StaleWhileRevalidate", options: { cacheName: "courses-v1", expiration: { maxEntries: 80 } } },
         ],
       },
     }),

@@ -16,3 +16,11 @@ export function play(url, done, { auto = false } = {}) {
 }
 export const stop = () => { if (el) el.pause(); current = null; };
 export const isPlaying = (url) => current === url && el && !el.paused;
+// play several clips one after another (a phrase = its words); a new play() or stop() cancels the rest
+let seqId = 0;
+export function playSeq(urls, done, opts) {
+  const id = ++seqId; let i = 0;
+  const step = () => { if (id !== seqId) return; if (i >= urls.length) { done && done(); return; } play(urls[i++], step, opts); };
+  step();
+}
+export const stopSeq = () => { seqId++; stop(); };

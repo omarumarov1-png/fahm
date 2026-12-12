@@ -8,6 +8,7 @@ import Lesson from "./screens/Lesson";
 import Review from "./screens/Review";
 import { Surah, SurahList } from "./screens/Reader";
 import Settings from "./screens/Settings";
+import { AyatLesson, AyatList, PhraseLesson, PhraseList } from "./screens/Phrases";
 const I = {
   home: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
   read: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zm0 0v13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
@@ -26,12 +27,14 @@ export default function App() {
   if (err) return <div className="page center"><p>Не удалось загрузить данные. Проверьте интернет и обновите страницу.</p></div>;
   if (!data) return <div className="page center"><div className="spinner" /></div>;
   const [a, b, c] = r.split("/");
-  const full = a === "lesson" || a === "review" || a === "keys";
+  const full = a === "lesson" || a === "review" || a === "keys" || ((a === "phr" || a === "ayat") && b !== undefined && b !== "");
   let screen;
   if (a === "lesson") screen = b < Math.ceil(data.lemmas.length / 5) ? <Lesson key={b} data={data} idx={+b} go={go} /> : <Home data={data} go={go} />;
   else if (a === "review") screen = <Review data={data} go={go} />;
   else if (a === "keys") screen = <Keys key={b} data={data} idx={Math.min(+b || 0, data.affixes.lessons.length - 1)} go={go} />;
   else if (a === "read") screen = b ? <Surah data={data} s={Math.min(Math.max(1, +b || 1), 114)} v={+c || 0} go={go} /> : <SurahList data={data} go={go} />;
+  else if (a === "phr") screen = b ? <PhraseLesson key={b} data={data} idx={Math.max(0, +b || 0)} go={go} /> : <PhraseList data={data} go={go} />;
+  else if (a === "ayat") screen = b ? <AyatLesson key={b} data={data} idx={Math.max(0, +b || 0)} go={go} /> : <AyatList data={data} go={go} />;
   else if (a === "settings") screen = <Settings />;
   else screen = <Home data={data} go={go} />;
   const tab = (id, label, icon) => <button aria-current={(a || "") === id} onClick={() => go(id)}><span className="ti">{icon}</span>{label}</button>;
