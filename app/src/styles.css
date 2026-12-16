@@ -278,3 +278,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ph-row.done .ph-num { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
 .ph-more { justify-self: center; }
 .opt.ph-opt { font-size: 16px; line-height: 1.35; text-align: center; }
+.offline .pack { border: 1px solid var(--line, #e5ded0); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.offline .pack-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.offline .pack-head em { font-style: normal; font-size: 13px; opacity: .7; white-space: nowrap; }
+.offline .pack p { margin: 2px 0 6px; }
+.offline .pack-bar { height: 6px; border-radius: 99px; background: rgba(127,127,127,.18); overflow: hidden; }
+.offline .pack-bar i { display: block; height: 100%; background: #0F5E55; transition: width .3s; }
+.offline .pack-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; min-height: 34px; }
+.offline .btn.sm { padding: 6px 14px; font-size: 14px; width: auto; }
+.offline .ok { color: #0F5E55; font-weight: 600; }

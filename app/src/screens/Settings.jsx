@@ -3,11 +3,13 @@ import { exportProgress, importProgress, resetAll, setSetting, useStore } from "
 import { t } from "../i18n";
 import Arabic from "../components/Arabic";
 import { RECITERS } from "../data";
+import Offline from "../components/Offline";
 export default function Settings() {
   const s = useStore().settings; const [sure, setSure] = useState(false);
   return (
     <div className="page settings">
       <h1 className="title">{t("settings")}</h1>
+      <Offline />
       <div className="set"><span>{t("language")}</span><div className="seg">{[["ru", "Русский"], ["en", "English"]].map(([v, l]) => <button key={v} aria-pressed={s.lang === v} onClick={() => setSetting("lang", v)}>{l}</button>)}</div></div>
       <div className="set"><span>{t("theme")}</span><div className="seg">{[["light", t("themeLight")], ["dark", t("themeDark")], ["auto", t("themeAuto")]].map(([v, l]) => <button key={v} aria-pressed={(s.theme || "light") === v} onClick={() => { setSetting("theme", v); setSetting("themeSet", true); }}>{l}</button>)}</div></div>
       <div className="set"><span>{t("sound")}<small className="muted block">{t("soundHint")}</small></span><div className="seg">{[[false, t("on")], [true, t("off")]].map(([v, l]) => <button key={l} aria-pressed={!!s.muted === v} onClick={() => setSetting("muted", v)}>{l}</button>)}</div></div>
