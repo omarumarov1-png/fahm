@@ -65,15 +65,17 @@ export function Divider() {
 }
 
 // end-of-ayah medallion with Eastern Arabic numerals
-export function AyahEnd({ n }) {
+export function AyahEnd({ n, onPick, picked }) {
+  const Tag = onPick ? "button" : "span";
+  const extra = onPick ? { type: "button", "aria-pressed": !!picked, onClick: (e) => { e.stopPropagation(); onPick(n); } } : {};
   return (
-    <span className="ayah-end" aria-label={`ayah ${n}`}>
+    <Tag className={"ayah-end" + (onPick ? " pick" : "") + (picked ? " on" : "")} aria-label={`ayah ${n}`} {...extra}>
       <svg viewBox="0 0 40 40" width="1.55em" height="1.55em" aria-hidden="true">
         <circle cx="20" cy="20" r="17" fill="var(--end-fill)" stroke="var(--gold)" strokeWidth="2" />
         <circle cx="20" cy="20" r="13.5" fill="none" stroke="var(--gold)" strokeWidth=".8" />
         {[...Array(8).keys()].map((i) => <circle key={i} cx={20 + 17 * Math.cos((i * Math.PI) / 4)} cy={20 + 17 * Math.sin((i * Math.PI) / 4)} r="1.6" fill="var(--gold)" />)}
       </svg>
       <span className="ayah-end-n">{toAr(n)}</span>
-    </span>
+    </Tag>
   );
 }

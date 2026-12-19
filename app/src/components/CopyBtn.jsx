@@ -17,6 +17,15 @@ export async function ayahWithRef(k, v) {
   const [s] = k.split(":").map(Number); const m = (await loadSurahs())[s - 1];
   return `${ayahText(v)}\n— ${label(m)} ${k}`;
 }
+// "2:3–5" for a run, "2:3, 7, 9–10" otherwise
+export function refList(s, nums) {
+  const runs = []; nums.forEach((n) => { const r = runs[runs.length - 1]; if (r && n === r[1] + 1) r[1] = n; else runs.push([n, n]); });
+  return `${s}:` + runs.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(", ");
+}
+export async function ayahsWithRef(s, verses, nums) {
+  const m = (await loadSurahs())[s - 1]; const pick = verses.filter((v) => nums.includes(v.a));
+  return `${pick.map(ayahText).join("\n")}\n— ${label(m)} ${refList(s, nums)}`;
+}
 export async function surahWithRef(s, verses) {
   const m = (await loadSurahs())[s - 1];
   const basmala = s !== 1 && s !== 9 ? "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\n" : "";

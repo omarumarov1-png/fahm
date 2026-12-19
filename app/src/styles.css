@@ -290,3 +290,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .copy-btn { display: inline-flex; align-items: center; gap: 6px; }
 .copy-btn svg { flex: none; }
 .sheet-copy { display: flex; justify-content: center; margin: 4px 0 10px; }
+/* picking ayahs for copying: tap the number medallion */
+button.ayah-end.pick { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+button.ayah-end.pick:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button.ayah-end.pick.on svg circle:first-child { fill: var(--gold); }
+button.ayah-end.pick.on .ayah-end-n { color: var(--paper); font-weight: 700; }
+.pv.picked, .ayah.picked { background: color-mix(in srgb, var(--gold) 16%, transparent); border-radius: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent); }
+.pick-bar { position: fixed; z-index: 15; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--gold); box-shadow: 0 10px 30px -8px rgba(20,14,4,.35); animation: fade .2s; max-width: calc(100vw - 24px); }
+.pick-n { white-space: nowrap; font-size: .92rem; }
+.pick-x { border: 0; background: none; color: var(--muted, inherit); font-size: 1rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }

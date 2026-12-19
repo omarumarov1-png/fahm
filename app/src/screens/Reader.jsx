@@ -7,7 +7,8 @@ import { loadSurah, loadSurahStats, ayahAudio } from "../data";
 import { play, stop } from "../audio";
 import { setLastRead, setSetting, useStore } from "../store";
 import { t } from "../i18n";
-import CopyBtn, { surahWithRef } from "../components/CopyBtn";
+import CopyBtn, { surahWithRef, ayahsWithRef } from "../components/CopyBtn";
+import PickBar from "../components/PickBar";
 const pct = (stat, known) => { let n = 0; for (const id in stat.c) if (known[id]) n += stat.c[id]; return n / stat.t; };
 export function SurahList({ data, go }) {
   const st = useStore(); const [stats, setStats] = useState(null);
@@ -30,7 +31,9 @@ export function SurahList({ data, go }) {
 }
 export function Surah({ data, s, v = 0, go }) {
   const [d, setD] = useState(null); const st = useStore(); const [cur, setCur] = useState(0);
-  useEffect(() => { setD(null); setCur(0); loadSurah(s).then(setD); window.scrollTo(0, 0); return () => stop(); }, [s]);
+  const [sel, setSel] = useState(() => new Set());   // ayahs picked for copying (tap an ayah number)
+  const onPick = (a) => setSel((p) => { const n = new Set(p); if (n.has(a)) n.delete(a); else n.add(a); return n; });
+  useEffect(() => { setD(null); setCur(0); setSel(new Set()); loadSurah(s).then(setD); window.scrollTo(0, 0); return () => stop(); }, [s]);
   useEffect(() => { if (d && v > 1) { const el = document.getElementById(`ay-${v}`); el && el.scrollIntoView({ block: "center" }); } }, [d, v]);
   useEffect(() => {   // remember the ayah at the top of the screen for "continue reading"
     if (!d) return; setLastRead(s, v || 1);
@@ -62,8 +65,9 @@ export function Surah({ data, s, v = 0, go }) {
         <CopyBtn get={() => surahWithRef(s, d.v)} />
       </div>
       {view === "text"
-        ? <div className="mushaf page-text"><SurahText s={s} verses={d.v} lemmasById={data.byId} cur={cur} target={v} /></div>
-        : <div className="mushaf">{d.v.map((x) => <div key={x.a} id={`ay-${x.a}`} className={cur === x.a || v === x.a ? "playing" : ""}><Ayah k={`${s}:${x.a}`} ayah={x} lemmasById={data.byId} size={1.5} plain showTr={st.settings.showTr} /></div>)}</div>}
+        ? <div className="mushaf page-text"><SurahText s={s} verses={d.v} lemmasById={data.byId} cur={cur} target={v} sel={sel} onPick={onPick} /></div>
+        : <div className="mushaf">{d.v.map((x) => <div key={x.a} id={`ay-${x.a}`} className={cur === x.a || v === x.a ? "playing" : ""}><Ayah k={`${s}:${x.a}`} ayah={x} lemmasById={data.byId} size={1.5} plain showTr={st.settings.showTr} onPick={onPick} picked={sel.has(x.a)} /></div>)}</div>}
+      <PickBar n={sel.size} get={() => ayahsWithRef(s, d.v, [...sel].sort((x, y) => x - y))} onClear={() => setSel(new Set())} />
       <Divider />
       <div className="reader-nav">
         {s > 1 && <button className="btn ghost" onClick={() => go(`read/${s - 1}`)}>← {data.surahs[s - 2].name}</button>}
