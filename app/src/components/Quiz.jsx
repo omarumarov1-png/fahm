@@ -6,6 +6,7 @@ import { meaning, t } from "../i18n";
 import { grade, setSetting, useStore } from "../store";
 import { play } from "../audio";
 import SegWord from "./SegWord";
+import SilentBtn from "./SoundBtn";
 const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not supported */ } };
 
 // Runs a list of questions; calls onDone({right, total}) at the end.
@@ -48,7 +49,7 @@ export default function Quiz({ questions, lemmasById, onDone, onExit }) {
   );
 }
 
-export { default as SilentBtn } from "./SoundBtn";
+export { SilentBtn };
 function Question({ q, picked, answer, lemmasById }) {
   const l = q.lemma;
   const heads = {
