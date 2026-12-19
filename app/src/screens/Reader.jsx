@@ -7,6 +7,7 @@ import { loadSurah, loadSurahStats, ayahAudio } from "../data";
 import { play, stop } from "../audio";
 import { setLastRead, setSetting, useStore } from "../store";
 import { t } from "../i18n";
+import CopyBtn, { surahWithRef } from "../components/CopyBtn";
 const pct = (stat, known) => { let n = 0; for (const id in stat.c) if (known[id]) n += stat.c[id]; return n / stat.t; };
 export function SurahList({ data, go }) {
   const st = useStore(); const [stats, setStats] = useState(null);
@@ -58,6 +59,7 @@ export function Surah({ data, s, v = 0, go }) {
         <div className="seg">{[["text", t("viewText")], ["words", t("viewWords")]].map(([k, l]) => <button key={k} aria-pressed={view === k} onClick={() => setSetting("view", k)}>{l}</button>)}</div>
         <button className={"chip-toggle" + (st.settings.showTr ? " on" : "")} onClick={() => setSetting("showTr", !st.settings.showTr)}>{t("trShow")}</button>
         {view === "words" && <button className={"chip-toggle" + (st.settings.gloss ? " on" : "")} onClick={() => setSetting("gloss", !st.settings.gloss)}>{t("glossShow")}</button>}
+        <CopyBtn get={() => surahWithRef(s, d.v)} />
       </div>
       {view === "text"
         ? <div className="mushaf page-text"><SurahText s={s} verses={d.v} lemmasById={data.byId} cur={cur} target={v} /></div>

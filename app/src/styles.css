@@ -287,3 +287,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .offline .pack-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; min-height: 34px; }
 .offline .btn.sm { padding: 6px 14px; font-size: 14px; width: auto; }
 .offline .ok { color: #0F5E55; font-weight: 600; }
+.copy-btn { display: inline-flex; align-items: center; gap: 6px; }
+.copy-btn svg { flex: none; }
+.sheet-copy { display: flex; justify-content: center; margin: 4px 0 10px; }
