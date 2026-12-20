@@ -90,8 +90,9 @@ export async function checkAll(getParts) {
   } catch { all.fail = true; }
   all.checked = true; emitAll();
 }
-export async function startAll(getParts) {
+export async function startAll(getParts, auto = false) {
   if (all.run) return;
+  if (!auto) setPaused(false);
   persist(); const ac = new AbortController(); allCtl = ac; all.run = { d: 0, n: all.total, f: 0 }; emitAll();
   // the app shell is precached by the service worker: let it finish installing first
   try { if ("serviceWorker" in navigator) await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 8000))]); } catch { /* */ }
@@ -105,4 +106,16 @@ export async function startAll(getParts) {
   } catch { /* offline or paused */ }
   all.run = null; allCtl = null; await checkAll(getParts);
 }
-export const pauseAll = () => { if (allCtl) allCtl.abort(); };
+export const pauseAll = () => { setPaused(true); if (allCtl) allCtl.abort(); };
+
+/* ---------- offline by default: start the full download by itself (once online, unless the user paused it) ---------- */
+const PAUSE_KEY = "offline-paused:" + location.pathname;
+const isPaused = () => { try { return localStorage.getItem(PAUSE_KEY) === "1"; } catch { return false; } };
+const setPaused = (v) => { try { v ? localStorage.setItem(PAUSE_KEY, "1") : localStorage.removeItem(PAUSE_KEY); } catch { /* */ } };
+export async function autoAll(getParts) {
+  if (all.run || isPaused() || !("caches" in window) || navigator.onLine === false) return;
+  const c = navigator.connection; if (c && c.saveData) return;   // the phone asked to save data
+  await checkAll(getParts);
+  if (all.total > 0 && all.have >= all.total) return;
+  startAll(getParts, true);
+}

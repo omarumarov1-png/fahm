@@ -9,6 +9,10 @@ import Review from "./screens/Review";
 import { Surah, SurahList } from "./screens/Reader";
 import Settings from "./screens/Settings";
 import { AyatLesson, AyatList, PhraseLesson, PhraseList } from "./screens/Phrases";
+import { autoAll } from "./offline";
+import { allFor } from "./components/Offline";
+import { getState } from "./store";
+import { RECITERS } from "./data";
 const I = {
   home: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
   read: <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zm0 0v13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>,
@@ -18,6 +22,7 @@ const I = {
 const route = () => location.hash.replace(/^#\/?/, "");
 export default function App() {
   const st = useStore();
+  useEffect(() => { const tm = setTimeout(() => { const r = getState().settings.reciter; autoAll(allFor(r in RECITERS ? r : "Ghamadi_40kbps").getParts); }, 4000); return () => clearTimeout(tm); }, []);   // offline by default
   useEffect(() => { const th = st.settings.theme || "auto"; if (th === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", th); }, [st.settings.theme]);
   const [r, setR] = useState(route()); const [data, setData] = useState(null); const [err, setErr] = useState(null);
   useEffect(() => { const f = () => { setR(route()); if (!/^read\/\d+\/\d+/.test(route())) window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
