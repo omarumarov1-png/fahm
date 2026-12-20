@@ -4,29 +4,31 @@ import AudioBtn from "./AudioBtn";
 import Ayah from "./Ayah";
 import { meaning, t } from "../i18n";
 import { grade, setSetting, useStore } from "../store";
-import { play } from "../audio";
+import { play, waitAudio, cancelWait, prefetch } from "../audio";
 import SegWord from "./SegWord";
 import SilentBtn from "./SoundBtn";
+import { useTop } from "../top";
 const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch { /* not supported */ } };
 
 // Runs a list of questions; calls onDone({right, total}) at the end.
 export default function Quiz({ questions, lemmasById, onDone, onExit }) {
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(0); useTop(i);
   const [picked, setPicked] = useState(null);   // option index
   const [score, setScore] = useState({ right: 0, total: 0 });
   const q = questions[i];
   const progress = (i + (picked !== null ? 1 : 0)) / questions.length;
   const timer = useRef(null); const latest = useRef(null);
-  const next = () => { clearTimeout(timer.current); timer.current = null; setPicked(null); if (i + 1 >= questions.length) onDone(latest.current || score); else setI(i + 1); };
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const next = () => { cancelWait(timer.current); timer.current = null; setPicked(null); if (i + 1 >= questions.length) onDone(latest.current || score); else setI(i + 1); };
+  useEffect(() => () => cancelWait(timer.current), []);
+  useEffect(() => { prefetch(questions.map((x) => x.audio)); }, []);
   const nextRef = useRef(next); nextRef.current = next;
   const answer = (k) => {
     if (picked !== null) return;
     const ok = q.options[k].id === q.id; setPicked(k);
     grade(q.id, ok); buzz(ok ? 15 : [30, 40, 30]);
     setScore((s) => { const n = { right: s.right + (ok ? 1 : 0), total: s.total + 1 }; latest.current = n; return n; });
-    timer.current = setTimeout(() => nextRef.current(), ok ? 550 : 1200);      // move on by itself; a tap skips the wait
     if (q.audio && (q.kind === "meaning" || q.kind === "arabic")) play(q.audio, null, { auto: true });   // hear the word after answering (off in silent mode)
+    timer.current = waitAudio(ok ? 550 : 1200, () => nextRef.current());      // move on by itself once the word has been heard in full; a tap skips the wait
   };
   return (
     <div className="quiz">

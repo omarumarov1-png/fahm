@@ -9,10 +9,11 @@ import { Divider, Rosette } from "../components/Ornaments";
 import { SilentBtn } from "../components/Quiz";
 import { coverage, finishLesson, learn, useStore } from "../store";
 import { meaning, t } from "../i18n";
+import { useTop } from "../top";
 export default function Lesson({ data, idx, go }) {
   const st = useStore(); const { lemmas, examples, counts, totalWords, byId } = data;
   const words = lessonWords(lemmas, idx);
-  const [step, setStep] = useState(0);            // 0..words.length-1 = intro cards, then quiz, then result
+  const [step, setStep] = useState(0); useTop(step);            // 0..words.length-1 = intro cards, then quiz, then result
   const [result, setResult] = useState(null);
   const [before] = useState(() => coverage(counts, totalWords, st.known));
   const quiz = useMemo(() => buildQuiz(words.map((w) => w.id), lemmas, examples, { newOnes: true }), [idx]);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
-import { abs, countCached, download, removeAll, persist, usage, mb, useInstall } from "../offline";
+import { abs, countCached, download, removeAll, persist, usage, mb, useInstall, checkAll, useAll } from "../offline";
+import OfflineCard from "./OfflineCard";
 import { loadSurahs, loadLemmas, loadExamples, loadPhrIndex, loadAyaIndex, wordAudio, phraseAudio, lemmaIndexIn, DATA_VERSION, RECITERS } from "../data";
 
 const p3 = (n) => String(n).padStart(3, "0");
@@ -23,7 +24,7 @@ const S = {
 };
 
 // each pack resolves to [{cache, urls}]
-async function partsFor(id, reciter) {
+export async function partsFor(id, reciter) {
   if (id === "text") {
     const [surahs, pi, ai] = await Promise.all([loadSurahs(), loadPhrIndex(), loadAyaIndex()]);
     const chunks = (dir, ix) => Array.from({ length: Math.ceil(ix.lessons.length / ix.size) }, (_, i) => abs(`data/${dir}/c${i}.json`));
@@ -53,11 +54,17 @@ async function partsFor(id, reciter) {
   return [{ cache: AUDIO, urls }];
 }
 const SIZE = { text: 11e6, words: 89e6, phrases: 187e6, recite: { Ghamadi_40kbps: 460e6, Alafasy_128kbps: 1.8e9 } };
+// «Сделать приложение офлайн»: every pack at once, recitation in the reciter chosen in Settings
+export const allFor = (reciter) => ({
+  getParts: async () => (await Promise.all(["text", "words", "phrases", "recite"].map((id) => partsFor(id, reciter)))).flat(),
+  size: SIZE.text + SIZE.words + SIZE.phrases + (SIZE.recite[reciter] || SIZE.recite.Ghamadi_40kbps),
+  what: (lang) => (lang === "en" ? `Quran text, translations, all courses and all audio, recitation — ${RECITERS[reciter]}` : `Текст Корана, переводы, все курсы и весь звук, чтение — ${RECITERS[reciter]}`),
+});
 
 export default function Offline() {
   const st = useStore().settings; const L = S[st.lang] || S.ru;
   const reciter = st.reciter in RECITERS ? st.reciter : "Ghamadi_40kbps";
-  const inst = useInstall();
+  const inst = useInstall(); const all = useAll();
   const [stat, setStat] = useState({}); const [run, setRun] = useState(null); const [use, setUse] = useState(null);
   const ctl = useRef(null);
   const packs = ["text", "words", "phrases", "recite"];
@@ -67,9 +74,10 @@ export default function Offline() {
       try { const parts = await partsFor(id, reciter); let h = 0, n = 0; for (const p of parts) { h += await countCached(p.cache, p.urls); n += p.urls.length; } out[id] = { h, n }; }
       catch { out[id] = { h: 0, n: 0, needText: true }; }
     }
-    setStat(out); setUse(await usage());
+    setStat(out); setUse(await usage()); checkAll(allFor(reciter).getParts);
   };
   useEffect(() => { refresh(); return () => ctl.current && ctl.current.abort(); }, [reciter]);
+  const wasAll = useRef(false); useEffect(() => { if (wasAll.current && !all.run) refresh(); wasAll.current = !!all.run; }, [all.run]);
   const start = async (id) => {
     if (run) return;
     persist();
@@ -94,6 +102,7 @@ export default function Offline() {
       {inst.installed ? <p className="small ok">{L.installed}</p>
         : inst.canPrompt ? <button className="btn" onClick={inst.prompt}>{L.install}</button>
           : <p className="small muted">{inst.ios ? L.iosHow : L.otherHow}</p>}
+      <OfflineCard key={reciter} {...allFor(reciter)} />
       {packs.map((id) => {
         const s = stat[id] || { h: 0, n: 0 }; const r = run && run.id === id ? run : null;
         const full = s.n && s.h >= s.n;
@@ -106,8 +115,8 @@ export default function Offline() {
             <div className="pack-row">
               <span className="small">{s.needText ? L.needText : full ? `✓ ${L.ready}` : r ? `${r.d} ${L.of} ${r.n}${r.f ? ` · ${r.f} ${L.failed}` : ""}` : s.h ? `${pct}%` : ""}</span>
               {r ? <button className="btn ghost sm" onClick={() => ctl.current && ctl.current.abort()}>{L.stop}</button>
-                : !full ? <button className="btn sm" disabled={!!run || (s.needText && id !== "text")} onClick={() => start(id)}>{s.h ? L.retry : L.get}</button>
-                  : <button className="btn ghost sm" disabled={!!run} onClick={() => del(id)}>{L.del}</button>}
+                : !full ? <button className="btn sm" disabled={!!run || !!all.run || (s.needText && id !== "text")} onClick={() => start(id)}>{s.h ? L.retry : L.get}</button>
+                  : <button className="btn ghost sm" disabled={!!run || !!all.run} onClick={() => del(id)}>{L.del}</button>}
             </div>
           </div>
         );

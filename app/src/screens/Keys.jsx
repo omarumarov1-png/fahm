@@ -6,6 +6,7 @@ import SegWord from "../components/SegWord";
 import { Divider, Rosette } from "../components/Ornaments";
 import { finishKeys, useStore } from "../store";
 import { meaning, t } from "../i18n";
+import { useTop } from "../top";
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
 // lemma-like objects so the shared Quiz can run them (ids are strings → never enter the word SRS)
 const asLemma = (it) => ({ id: "a:" + it.id, ar: it.ar, ru: it.ru, en: it.en, pos: it.kind, it });
@@ -23,7 +24,7 @@ function buildKeysQuiz(items, all) {
 export default function Keys({ data, idx, go }) {
   const st = useStore(); const { affixes, examples, byId } = data;
   const items = affixes.lessons[idx].map((id) => affixes.items.find((x) => x.id === id));
-  const [step, setStep] = useState(0); const [result, setResult] = useState(null);
+  const [step, setStep] = useState(0); useTop(step); const [result, setResult] = useState(null);
   const quiz = useMemo(() => buildKeysQuiz(items, affixes.items), [idx]);
   if (result) return (
     <div className="page done-page"><div className="burst"><Rosette size={150} /></div><h1>{t("done")}</h1><p className="score">{result.right} / {result.total}</p>

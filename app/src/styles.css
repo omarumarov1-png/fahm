@@ -300,3 +300,16 @@ button.ayah-end.pick.on .ayah-end-n { color: var(--paper); font-weight: 700; }
   padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--gold); box-shadow: 0 10px 30px -8px rgba(20,14,4,.35); animation: fade .2s; max-width: calc(100vw - 24px); }
 .pick-n { white-space: nowrap; font-size: .92rem; }
 .pick-x { border: 0; background: none; color: var(--muted, inherit); font-size: 1rem; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+
+/* «Сделать приложение офлайн» card (Home + Settings) */
+.off-card { border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 14px; padding: 12px 14px; margin: 14px 0; background: var(--card, transparent); }
+.off-head { display: flex; gap: 12px; align-items: center; }
+.off-head b { display: block; font-size: 16px; }
+.off-head small { display: block; opacity: .7; font-size: 13px; margin-top: 2px; line-height: 1.35; }
+.off-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(127,127,127,.12); }
+.off-card .pack-bar { height: 6px; border-radius: 99px; background: rgba(127,127,127,.18); overflow: hidden; margin-top: 10px; }
+.off-card .pack-bar i { display: block; height: 100%; background: currentColor; opacity: .75; transition: width .3s; }
+.off-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.off-row .btn.sm { padding: 7px 16px; font-size: 14px; width: auto; }
+.off-keep { margin: 8px 0 0; }
+.off-ok { margin: 10px 0; font-size: 14px; opacity: .8; text-align: center; }

@@ -71,3 +71,38 @@ export function remember(cacheName, url) {
   if (!("caches" in window) || !navigator.onLine) return;
   caches.open(cacheName).then((c) => c.match(url, { ignoreVary: true }).then((m) => m || fetch(url, { mode: "cors" }).then((r) => (r.ok && r.status === 200 ? c.put(url, r) : null)))).catch(() => {});
 }
+
+/* ---------- "make the whole app offline": one runner shared by the Home card and Settings ---------- */
+// getParts() resolves to [{cache, urls}]; state survives navigation (module level)
+const all = { run: null, have: 0, total: 0, checked: false, fail: false };
+const allSubs = new Set(); let allCtl = null;
+const emitAll = () => allSubs.forEach((f) => f());
+export function useAll() {
+  const [, set] = useState(0);
+  useEffect(() => { const f = () => set((n) => n + 1); allSubs.add(f); return () => allSubs.delete(f); }, []);
+  return all;
+}
+export async function checkAll(getParts) {
+  try {
+    const parts = await getParts(); let h = 0, n = 0;
+    for (const p of parts) { h += await countCached(p.cache, p.urls); n += p.urls.length; }
+    all.have = h; all.total = n; all.fail = false;
+  } catch { all.fail = true; }
+  all.checked = true; emitAll();
+}
+export async function startAll(getParts) {
+  if (all.run) return;
+  persist(); const ac = new AbortController(); allCtl = ac; all.run = { d: 0, n: all.total, f: 0 }; emitAll();
+  // the app shell is precached by the service worker: let it finish installing first
+  try { if ("serviceWorker" in navigator) await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 8000))]); } catch { /* */ }
+  try {
+    const parts = await getParts(); const total = parts.reduce((a, p) => a + p.urls.length, 0); let base = 0, failed = 0;
+    for (const p of parts) {
+      const r = await download(p.cache, p.urls, (d, n, f) => { all.run = { d: base + d, n: total, f: failed + f }; emitAll(); }, ac.signal);
+      base += p.urls.length; failed += r.failed;
+      if (ac.signal.aborted) break;
+    }
+  } catch { /* offline or paused */ }
+  all.run = null; allCtl = null; await checkAll(getParts);
+}
+export const pauseAll = () => { if (allCtl) allCtl.abort(); };

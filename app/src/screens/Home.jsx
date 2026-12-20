@@ -1,4 +1,7 @@
 import SoundBtn from "../components/SoundBtn";
+import OfflineCard from "../components/OfflineCard";
+import { allFor } from "../components/Offline";
+import { RECITERS } from "../data";
 import Ring from "../components/Ring";
 import Arabic from "../components/Arabic";
 import { Rosette, Star8, toAr, Divider } from "../components/Ornaments";
@@ -32,6 +35,7 @@ export default function Home({ data, go }) {
           {due > 0 && <button className="btn alt" onClick={() => go("review")}>{t("review")} · {due}</button>}
         </div>
       </section>
+      <OfflineCard key={st.settings.reciter} {...allFor(st.settings.reciter in RECITERS ? st.settings.reciter : "Ghamadi_40kbps")} />
       {st.lastRead && (() => { const m = data.surahs[st.lastRead.s - 1];
         return <button className="resume" onClick={() => go(`read/${st.lastRead.s}/${st.lastRead.a}`)}><span className="resume-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zm0 0v13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg></span>
           <span className="resume-t"><small>{t("continueReading")}</small><b>{m.name} · {st.lastRead.s}:{st.lastRead.a}</b></span><Arabic size={1.25}>{m.ar}</Arabic></button>; })()}

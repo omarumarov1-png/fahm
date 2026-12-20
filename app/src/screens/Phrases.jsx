@@ -4,9 +4,10 @@ import AudioBtn from "../components/AudioBtn";
 import SoundBtn from "../components/SoundBtn";
 import { Divider, Rosette, Star8, toAr } from "../components/Ornaments";
 import { ayahAudio, loadAyaIndex, loadAyaLesson, loadPhrIndex, loadPhrLesson, phraseAudio, wordAudio } from "../data";
-import { play, playSeq, stop, stopSeq } from "../audio";
+import { play, playSeq, stop, stopSeq, waitAudio, cancelWait, prefetch } from "../audio";
 import { finishAya, finishPhr, getState, useStore } from "../store";
 import { ayahTr, t, wordGloss } from "../i18n";
+import { useTop } from "../top";
 
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
 const en = () => getState().settings.lang === "en";
@@ -44,17 +45,17 @@ const Done = ({ r, next, nextLabel, go, back, backLabel }) => (
 // ---------- drill: answers move on by themselves (tap the verdict to skip the wait) ----------
 // q: {kind, ask, head, opts:[{label, ar?}], ans, sol:{ar, tl, tr}, play?:()=>void, build?:{words, bank}, find?:{words, ans}}
 function Drill({ qs, top, onDone }) {
-  const [qi, setQi] = useState(0); const [pick, setPick] = useState(null); const [built, setBuilt] = useState([]); const [right, setRight] = useState(0);
-  const timer = useRef(null); const nextRef = useRef(null); useEffect(() => () => clearTimeout(timer.current), []);
+  const [qi, setQi] = useState(0); useTop(qi); const [pick, setPick] = useState(null); const [built, setBuilt] = useState([]); const [right, setRight] = useState(0);
+  const timer = useRef(null); const nextRef = useRef(null); useEffect(() => () => cancelWait(timer.current), []);
   const q = qs[qi];
   useEffect(() => { setPick(null); setBuilt([]); if (q && q.play) q.play(); }, [qi]);
   if (!q) return null;
   const finish = (ok, p) => { setPick(p); if (ok) setRight((r) => r + 1); if (q.after) q.after();
-    clearTimeout(timer.current); timer.current = setTimeout(() => nextRef.current(), ok ? 900 : 1900); };
+    cancelWait(timer.current); timer.current = waitAudio(ok ? 900 : 1900, () => nextRef.current()); };
   const answer = (i) => { if (pick) return; finish(i === q.ans, i === q.ans ? "ok" : { i }); };
   const tapBank = (j) => { if (pick || built.includes(j)) return; const nb = [...built, j]; setBuilt(nb);
     if (nb.length === q.build.words.length) { const ok = nb.every((b, n) => q.build.bank[b] === q.build.words[n]); finish(ok, ok ? "ok" : "no"); } };
-  const next = () => { clearTimeout(timer.current); stopSeq(); if (qi + 1 < qs.length) setQi(qi + 1); else onDone({ right: right, total: qs.length }); };
+  const next = () => { cancelWait(timer.current); stopSeq(); if (qi + 1 < qs.length) setQi(qi + 1); else onDone({ right: right, total: qs.length }); };
   nextRef.current = next;
   const ok = pick === "ok";
   return (
@@ -93,8 +94,9 @@ function phraseQs(P, byId) {
 }
 export function PhraseLesson({ data, idx, go }) {
   const st = useStore(); const [P, err] = useLoad(() => loadPhrLesson(idx), idx); const [ix] = useLoad(loadPhrIndex, 0);
-  const [step, setStep] = useState(0); const [res, setRes] = useState(null);
+  const [step, setStep] = useState(0); useTop(step); const [res, setRes] = useState(null);
   const qs = useMemo(() => (P ? phraseQs(P, data.byId) : []), [P]);
+  useEffect(() => { if (P) prefetch(P.flatMap(phraseAudio)); }, [P]);
   if (!P) return <Loading err={err} />;
   const n = P.length, total = n + qs.length;
   if (res) return <Done r={res} go={go} back="phr" backLabel={t("allLessons")} next={ix && idx + 1 < ix.lessons.length ? `phr/${idx + 1}` : null} nextLabel={`${t("lesson")} ${idx + 2}`} />;
@@ -114,7 +116,7 @@ export function PhraseLesson({ data, idx, go }) {
           <div className="abc-actions"><AudioBtn url={ayahAudio(p.k)} /></div></div>
         {st.settings.lang !== "en" && <p className="src">{t("phrSrc")}</p>}
       </div>
-      <div className="sticky-actions"><button className="btn big" onClick={() => { stopSeq(); setStep(step + 1); }}>{t("next")}</button></div>
+      <div className="sticky-actions"><button className="btn big" onClick={() => setStep(step + 1)}>{t("next")}</button></div>
     </div>);
 }
 
@@ -137,7 +139,7 @@ function ayahQs(V, byId) {
 }
 export function AyatLesson({ data, idx, go }) {
   const [V, err] = useLoad(() => loadAyaLesson(idx), idx); const [ix] = useLoad(loadAyaIndex, 0);
-  const [step, setStep] = useState(0); const [res, setRes] = useState(null);
+  const [step, setStep] = useState(0); useTop(step); const [res, setRes] = useState(null);
   const qs = useMemo(() => (V ? ayahQs(V, data.byId) : []), [V]);
   if (!V) return <Loading err={err} />;
   const n = V.length, total = n + qs.length;
